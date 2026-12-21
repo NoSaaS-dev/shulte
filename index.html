@@ -1096,10 +1096,13 @@
         handleCellPress(e.target);
       }, { passive: false });
 
+      let finishActionLockUntil = 0;
+
       // Game Finish Handler
       function onGameFinished() {
         stopTimer();
         playSound('finish');
+        finishActionLockUntil = Date.now() + 450; // Guard against trailing click/touch on the last cell
 
         const finalMs = elapsedTime;
         const finalFormatted = formatTime(finalMs) + ' с';
@@ -1143,6 +1146,9 @@
 
       // Close finish overlay & restart
       function restartGame() {
+        if (finishOverlay.classList.contains('visible') && Date.now() < finishActionLockUntil) {
+          return;
+        }
         finishOverlay.classList.remove('visible');
         journalOverlay.classList.remove('visible');
         pwaSheet.classList.remove('visible');
@@ -1272,6 +1278,7 @@
       window.addEventListener('keydown', (e) => {
         if (e.code === 'Space' || e.code === 'Enter') {
           if (finishOverlay.classList.contains('visible')) {
+            if (Date.now() < finishActionLockUntil) return;
             e.preventDefault();
             restartGame();
           } else if (e.code === 'Space' && !journalOverlay.classList.contains('visible')) {
@@ -1286,13 +1293,11 @@
         }
       });
 
-      // Close overlays on backdrop tap
-      [finishOverlay, journalOverlay].forEach(overlay => {
-        overlay.addEventListener('click', (e) => {
-          if (e.target === overlay) {
-            overlay.classList.remove('visible');
-          }
-        });
+      // Close journal overlay on backdrop tap (finishOverlay only closes on explicit button click to avoid accidental dismissals)
+      journalOverlay.addEventListener('click', (e) => {
+        if (e.target === journalOverlay) {
+          journalOverlay.classList.remove('visible');
+        }
       });
 
       // Init Theme from storage
