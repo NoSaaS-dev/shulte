@@ -443,6 +443,39 @@
       color: var(--text-muted);
     }
 
+    .modal-stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 4px 0 16px;
+      padding: 9px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .modal-stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
     .modal-actions {
       display: flex;
       flex-direction: column;
@@ -516,7 +549,7 @@
     .journal-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 13px;
       text-align: left;
     }
 
@@ -524,20 +557,29 @@
       position: sticky;
       top: 0;
       background: var(--card-bg);
-      padding: 10px 12px;
+      padding: 8px 8px;
       font-weight: 700;
       color: var(--text-muted);
       border-bottom: 1px solid var(--border-subtle);
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      white-space: nowrap;
     }
 
     .journal-table td {
-      padding: 9px 12px;
+      padding: 8px 8px;
       border-bottom: 1px solid var(--border-subtle);
       color: var(--text);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .journal-table th:nth-child(3),
+    .journal-table td:nth-child(3),
+    .journal-table th:nth-child(4),
+    .journal-table td:nth-child(4) {
+      text-align: right;
     }
 
     .journal-table tr:last-child td {
@@ -728,6 +770,13 @@
       <div class="modal-time-large" id="finishTime">00.00</div>
       <div class="modal-diff" id="finishDiff">Новий рекорд!</div>
 
+      <div class="modal-stats" id="finishStats">
+        <div class="modal-stat-item">
+          <span class="stat-label">Сер. час реакції</span>
+          <span class="stat-value" id="finishAvgClick">0.00 с/клік</span>
+        </div>
+      </div>
+
       <div class="modal-actions">
         <button class="btn-primary-large" id="playAgainBtn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -755,6 +804,7 @@
               <th>Дата</th>
               <th>Тип</th>
               <th>Час</th>
+              <th>Сер./клік</th>
             </tr>
           </thead>
           <tbody id="journalTableBody">
@@ -829,6 +879,7 @@
       const finishOverlay = document.getElementById('finishOverlay');
       const finishTimeEl = document.getElementById('finishTime');
       const finishDiffEl = document.getElementById('finishDiff');
+      const finishAvgClickEl = document.getElementById('finishAvgClick');
       const playAgainBtn = document.getElementById('playAgainBtn');
       const viewJournalFromFinishBtn = document.getElementById('viewJournalFromFinishBtn');
 
@@ -1052,6 +1103,12 @@
         const cell = targetEl.closest('.grid-cell');
         if (!cell) return;
 
+        // If game is already completed, tapping the board automatically starts a fresh round
+        if (targetNumber > maxNumber) {
+          restartGame();
+          return;
+        }
+
         const val = parseInt(cell.dataset.value, 10);
 
         // Auto-start timer on tapping 1 if not yet started
@@ -1072,6 +1129,8 @@
 
           if (targetNumber === maxNumber) {
             // Finished!
+            targetNumber = maxNumber + 1;
+            targetNumEl.textContent = '🎉';
             onGameFinished();
           } else {
             targetNumber++;
@@ -1131,12 +1190,18 @@
         finishDiffEl.textContent = diffText;
         updateBestDisplay();
 
+        const avgMs = finalMs / maxNumber;
+        const avgFormatted = (avgMs / 1000).toFixed(2) + ' с';
+        finishAvgClickEl.textContent = avgFormatted + '/клік';
+
         // Save to journal
         saveJournalEntry({
           date: Date.now(),
           size: `${currentSize}×${currentSize}`,
           timeMs: finalMs,
           timeStr: finalFormatted,
+          avgMs: avgMs,
+          avgStr: avgFormatted,
           isRecord: isRecord
         });
 
@@ -1145,8 +1210,8 @@
       }
 
       // Close finish overlay & restart
-      function restartGame() {
-        if (finishOverlay.classList.contains('visible') && Date.now() < finishActionLockUntil) {
+      function restartGame(force = false) {
+        if (!force && finishOverlay.classList.contains('visible') && Date.now() < finishActionLockUntil) {
           return;
         }
         finishOverlay.classList.remove('visible');
@@ -1186,9 +1251,20 @@
             tdTime.innerHTML = `<strong>${item.timeStr}</strong> 🏆`;
           }
 
+          // Calculate average reaction time per click
+          const sizeNum = item.size ? parseInt(item.size.split('×')[0], 10) : 5;
+          const cellCount = sizeNum * sizeNum;
+          const avgText = item.avgStr || (item.timeMs ? ((item.timeMs / cellCount) / 1000).toFixed(2) + ' с' : '--');
+
+          const tdAvg = document.createElement('td');
+          tdAvg.textContent = avgText;
+          tdAvg.style.color = 'var(--text-muted)';
+          tdAvg.style.fontWeight = '600';
+
           tr.appendChild(tdDate);
           tr.appendChild(tdSize);
           tr.appendChild(tdTime);
+          tr.appendChild(tdAvg);
           frag.appendChild(tr);
         });
 
@@ -1235,8 +1311,8 @@
         }
       });
 
-      restartBtn.addEventListener('click', restartGame);
-      playAgainBtn.addEventListener('click', restartGame);
+      restartBtn.addEventListener('click', () => restartGame(true));
+      playAgainBtn.addEventListener('click', () => restartGame(true));
 
       soundBtn.addEventListener('click', toggleSound);
 
@@ -1251,13 +1327,19 @@
       });
 
       viewJournalFromFinishBtn.addEventListener('click', () => {
-        finishOverlay.classList.remove('visible');
+        restartGame(true);
         renderJournal();
         journalOverlay.classList.add('visible');
       });
 
-      closeJournalBtn.addEventListener('click', () => journalOverlay.classList.remove('visible'));
-      doneJournalBtn.addEventListener('click', () => journalOverlay.classList.remove('visible'));
+      closeJournalBtn.addEventListener('click', () => {
+        journalOverlay.classList.remove('visible');
+        if (targetNumber > maxNumber) restartGame(true);
+      });
+      doneJournalBtn.addEventListener('click', () => {
+        journalOverlay.classList.remove('visible');
+        if (targetNumber > maxNumber) restartGame(true);
+      });
 
       clearJournalBtn.addEventListener('click', () => {
         if (confirm('Очистити історію тренувань?')) {
@@ -1280,23 +1362,34 @@
           if (finishOverlay.classList.contains('visible')) {
             if (Date.now() < finishActionLockUntil) return;
             e.preventDefault();
-            restartGame();
+            restartGame(true);
           } else if (e.code === 'Space' && !journalOverlay.classList.contains('visible')) {
             // Space to restart current game
             e.preventDefault();
-            restartGame();
+            restartGame(true);
           }
         } else if (e.code === 'Escape') {
           journalOverlay.classList.remove('visible');
-          finishOverlay.classList.remove('visible');
           pwaSheet.classList.remove('visible');
+          if (finishOverlay.classList.contains('visible')) {
+            restartGame(true);
+          }
         }
       });
 
-      // Close journal overlay on backdrop tap (finishOverlay only closes on explicit button click to avoid accidental dismissals)
+      // Tap backdrop on finish overlay (after cooldown) also restarts and readies new round
+      finishOverlay.addEventListener('click', (e) => {
+        if (e.target === finishOverlay) {
+          if (Date.now() < finishActionLockUntil) return;
+          restartGame(true);
+        }
+      });
+
+      // Close journal overlay on backdrop tap
       journalOverlay.addEventListener('click', (e) => {
         if (e.target === journalOverlay) {
           journalOverlay.classList.remove('visible');
+          if (targetNumber > maxNumber) restartGame(true);
         }
       });
 
