@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблиці Шульте — Пропозиції (Раунд 1)</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f7f5f0;
+    --card: #fffdf9;
+    --ink: #2b2a27;
+    --soft: #6f6b63;
+    --faint: #a29d93;
+    --line: #e7e2d8;
+    --accent: #2e7d32;
+    --accent-soft: #e8f5e9;
+    --glow: rgba(46, 125, 50, .14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1b1c1a;
+      --card: #222420;
+      --ink: #e9e6de;
+      --soft: #aaa69c;
+      --faint: #77736b;
+      --line: #33352f;
+      --accent: #81c784;
+      --accent-soft: #1b2e1e;
+      --glow: rgba(129, 199, 132, .12);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    padding: 72px 24px 120px;
+    background: var(--page);
+    color: var(--ink);
+    font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+
+  header { margin-bottom: 48px; }
+  .eyebrow {
+    margin: 0 0 10px;
+    color: var(--faint);
+    font: 600 12px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+  header p { margin: 14px 0 0; color: var(--soft); font-size: 18px; }
+
+  .proposal {
+    position: relative;
+    margin: 0 0 18px;
+    padding: 26px 30px 22px 76px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    scroll-margin-top: 32px;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .proposal:target { border-color: var(--accent); box-shadow: 0 0 0 5px var(--glow); }
+  .number {
+    position: absolute;
+    left: 26px;
+    top: 26px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: 700 15px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .statement { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
+
+  details { margin-top: 14px; }
+  summary {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--faint);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    flex: none;
+    margin-top: .6em;
+    transform: rotate(-45deg);
+    transition: transform .2s;
+  }
+  details[open] > summary::before { transform: rotate(45deg) translate(-1px, -1px); }
+  details[open] > summary { color: var(--soft); }
+  summary:hover { color: var(--ink); }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+  .background {
+    margin: 12px 0 4px 3px;
+    padding-left: 20px;
+    border-left: 1.5px solid var(--line);
+    color: var(--soft);
+    font-size: 15.5px;
+  }
+  .background p { margin: 0 0 12px; }
+  .label {
+    margin: 18px 0 8px;
+    color: var(--faint);
+    font: 600 11px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .alternatives { margin: 0; padding: 0; list-style: none; }
+  .alternatives li { display: grid; grid-template-columns: 28px 1fr; margin: 0 0 8px; }
+  .letter { color: var(--accent); font: 700 14px/1.9 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: .9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (max-width: 520px) {
+    body { padding: 40px 14px 80px; font-size: 16px; }
+    .proposal { padding: 22px 20px 18px 60px; }
+    .number { left: 16px; top: 22px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Пропозиції · раунд 1</p>
+    <h1>Таблиці Шульте для iPhone та iPad</h1>
+    <p>Надпростий тренажер уваги та концентрації з нульовим тертям, адаптацією під сенсорні екрани та деплоєм на <code>shulte.nosaas.dev</code>.</p>
+  </header>
+
+  <section class="proposal" id="p1">
+    <span class="number">1</span>
+    <p class="statement">Хостити та розгорнути <code>shulte.nosaas.dev</code> найпростішим статичним шляхом без серверної інфраструктури: опублікувати репозиторій на GitHub під організацією NoSaaS-dev та роздавати єдиний <code>index.html</code> через Cloudflare Pages (або прямий статичний Caddy vhost на існуючому хості NoSaaS) з безкоштовним авто-SSL та світовим CDN.</p>
+    <details>
+      <summary>Чому Cloudflare Pages / Caddy без додаткових серверів?</summary>
+      <div class="background">
+        <p>Запит чітко наголошує: <em>«деплой бажано найпростіший на shulte.nosaas.dev без зайвої інфраструктури»</em>. Оскільки додаток є 100% клієнтським автономним файлом без бекенду, піднімати нову віртуальну машину або базу даних — це зайва складність і вартість підтримки. Cloudflare Pages або статичний vhost Caddy на існуючому сервері надає миттєвий відгук (TTFB &lt; 20ms), нульове обслуговування, автоматичний HTTPS та роботу з доменом <code>shulte.nosaas.dev</code>.</p>
+        <p class="label">Альтернативи</p>
+        <ul class="alternatives">
+          <li><span class="letter">A</span><span>Статичний хостинг на Caddy через існуючий хост NoSaaS із CNAME <code>shulte.nosaas.dev</code>.</span></li>
+          <li><span class="letter">B</span><span>GitHub Pages із налаштованим CNAME-записом на <code>shulte.nosaas.dev</code>.</span></li>
+          <li><span class="letter">C</span><span>Docker-контейнер із Nginx на GCP VM із Cloudflare Tunnel.</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="proposal" id="p2">
+    <span class="number">2</span>
+    <p class="statement">Вести розробку безпосередньо в поточному ізольованому воркспейсі Agent Canvas, ініціалізувавши чистий Git-репозиторій без створення дочірніх агентів чи монорепозиторних підпапок.</p>
+    <details>
+      <summary>Чи потрібен дочірній агент чи окремий воркспейс?</summary>
+      <div class="background">
+        <p>Поточний робочий простір уже є свіжим ізольованим середовищем, створеним спеціально для цього завдання. Запуск додаткового дочірнього агента через <code>launch_child_conversation</code> розірве прямий діалог з користувачем, а створення проєкту прямо тут дозволяє миттєво бачити файл і тестувати інтерфейс через вбудований прев'ю-таб Agent Canvas.</p>
+        <p class="label">Альтернативи</p>
+        <ul class="alternatives">
+          <li><span class="letter">A</span><span>Запустити окремий дочірній процес через <code>launch_child_conversation(target="local")</code> в окремому worktree.</span></li>
+          <li><span class="letter">B</span><span>Клонувати монорепозиторій NoSaaS та розташувати проєкт у підпапці <code>apps/shulte</code>.</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="proposal" id="p3">
+    <span class="number">3</span>
+    <p class="statement">Зібрати додаток в один повністю самодостатній файл <code>index.html</code> (HTML + CSS + чистий Vanilla JS ES2022 + інлайн SVG-іконки + inline data-URI маніфест) без React, без зовнішніх бібліотек, без npm-залежностей і без білд-степу.</p>
+    <details>
+      <summary>Чому повністю автономний Single-File без збирачів?</summary>
+      <div class="background">
+        <p>Головний принцип — нуль тертя і максимальна швидкість завантаження. Єдиний HTML-файл розміром ~15–20 КБ завантажується за один TCP-пакет, працює миттєво навіть за нестабільного мобільного зв'язку, повністю функціонує в офлайні та ніколи не зламається через відсутність зовнішнього CDN чи оновлення сторонніх пакетів.</p>
+        <p class="label">Альтернативи</p>
+        <ul class="alternatives">
+          <li><span class="letter">A</span><span>Використати Vite + Tailwind CSS для збірки в папку <code>dist/</code>.</span></li>
+          <li><span class="letter">B</span><span>Використати зовнішні CDN для шрифтів та іконок (Google Fonts, Lucide Icons).</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="proposal" id="p4">
+    <span class="number">4</span>
+    <p class="statement">Показувати сітку 5×5 одразу при відкритті сторінки з автоматичним стартом мілісекундного таймера (<code>performance.now()</code>) при першому кліку на <code>1</code>; події кліків обробляти через <code>pointerdown</code> з <code>touch-action: manipulation</code> для усунення 300мс затримки на iOS.</p>
+    <details>
+      <summary>Як забезпечити миттєвий старт та відгук без затримок тапа?</summary>
+      <div class="background">
+        <p>Натискання кнопки «Почати» перед початком гри — це зайве тертя. Коли екран відкривається, гравець одразу шукає одиницю: таймер стартує в момент дотику до першої цифри. Обробка через <code>pointerdown</code> замість стандартного <code>click</code> усуває системну 300-мілісекундну затримку Safari на визначення подвійного тапа.</p>
+        <p class="label">Альтернативи</p>
+        <ul class="alternatives">
+          <li><span class="letter">A</span><span>Додати явну кнопку «Почати», яка запускає таймер і відкриває цифри (до старту цифри приховані).</span></li>
+          <li><span class="letter">B</span><span>Запускати гру за 3-секундним зворотним відліком (3..2..1).</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="proposal" id="p5">
+    <span class="number">5</span>
+    <p class="statement">Зробити зворотний зв'язок миттєвим і неблокуючим: при правильному кліку — швидке делікатне підсвічування зеленим контуром та перехід до наступної цілі; при помилці — коротка анімація струшування/червоного відтінку комірки без фрізу екрана; звук за замовчуванням вимкнено, але додати непомітний тумблер аудіо на базі Web Audio API (генерація приємних кліків синтезатором без завантаження звукових файлів).</p>
+    <details>
+      <summary>Чому Web Audio API замість mp3-файлів і без блокування?</summary>
+      <div class="background">
+        <p>Завантаження mp3-файлів на мобільних пристроях часто затримується або блокується автоплеєм iOS. Web Audio API дозволяє синтезувати мікро-кліки та сигнали помилки буквально 3 рядками коду з нульовою затримкою і нульовим розміром ресурсів. Вимкнений за замовчуванням звук дозволяє тренуватися в будь-якому місці без ризику потурбувати оточуючих.</p>
+        <p class="label">Альтернативи</p>
+        <ul class="alternatives">
+          <li><span class="letter">A</span><span>Лише візуальний фідбек, без жодного аудіо-рушія.</span></li>
+          <li><span class="letter">B</span><span>Увімкнути звук за замовчуванням із завантаженням статичних звукових аудіофайлів.</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="proposal" id="p6">
+    <span class="number">6</span>
+    <p class="statement">Зберігати журнал проходжень (дата, час, розмір сітки, результат) та персональний рекорд для кожного розміру (3×3, 4×4, 5×5, 6×6) у <code>localStorage</code>; після фінішу показувати компактний оверлей з підсумковим часом, різницею з рекордом (<code>-0.42 с</code>) та великою кнопкою «Ще раз» (з підтримкою Space/Enter на зовнішній клавіатурі iPad).</p>
+    <details>
+      <summary>Як реалізувати журнал і порівняння з рекордом?</summary>
+      <div class="background">
+        <p>Таблиці Шульте — це інструмент системного тренування, тому порівняння з найкращим результатом є ключовою мотивацією. Локальне сховище зберігає дані конфіденційно на пристрої без реєстрацій. Компактний журнал останніх 30 спроб буде доступний за непомітною іконкою годинника/списку у шапці, не перевантажуючи основний екран гри.</p>
+        <p class="label">Альтернативи</p>
+        <ul class="alternatives">
+          <li><span class="letter">A</span><span>Зберігати лише найкращий рекорд без журналу окремих ігор.</span></li>
+          <li><span class="letter">B</span><span>Постійно виводити історію останніх ігор під сіткою на головному екрані.</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="proposal" id="p7">
+    <span class="number">7</span>
+    <p class="statement">Повна адаптація під iOS/iPadOS: блокування системного виділення тексту та оверскролу, розмір сітки через <code>min(92vw, 72vh)</code> з урахуванням <code>env(safe-area-inset-*)</code> для portrait та landscape, підтримка світлої (за замовчуванням) та темної теми, а також мета-теги PWA для режиму додатка на початковому екрані з делікатною підказкою Safari.</p>
+    <details>
+      <summary>Чому потрібна тонка адаптація під iPhone/iPad та режим PWA?</summary>
+      <div class="background">
+        <p>Швидкі натискання по екрану в мобільному Safari без спеціальних стилів викликають лупу виділення тексту, подвійний зум або випадкове підтягування сторінки (rubber-banding). Завдяки <code>user-select: none</code>, <code>touch-action: manipulation</code>, <code>overscroll-behavior: none</code> та мета-тегам <code>apple-mobile-web-app-capable</code> гра відчувається як преміальний нативний додаток для iPhone та iPad.</p>
+        <p class="label">Альтернативи</p>
+        <ul class="alternatives">
+          <li><span class="letter">A</span><span>Звичайна адаптивна веб-сторінка без PWA-метаданих та без блокування системних жестів Safari.</span></li>
+          <li><span class="letter">B</span><span>Повноцінний ServiceWorker з офлайн-кешем та окремим файлом <code>manifest.json</code>.</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</main>
+<script>
+  function openTarget() {
+    const section = location.hash && document.getElementById(location.hash.slice(1));
+    const details = section && section.querySelector("details");
+    if (details) details.open = true;
+  }
+  addEventListener("hashchange", openTarget);
+  openTarget();
+</script>
+</body>
+</html>
