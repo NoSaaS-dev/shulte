@@ -906,15 +906,94 @@
       const pwaSheet = document.getElementById('pwaSheet');
       const closePwaSheetBtn = document.getElementById('closePwaSheetBtn');
 
-      // Fisher-Yates shuffle
-      function shuffleArray(arr) {
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const temp = arr[i];
-          arr[i] = arr[j];
-          arr[j] = temp;
+      // Cryptographically secure, unbiased random integer in [0, max - 1]
+      function getSecureRandomInt(max) {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const limit = Math.floor(0xffffffff / max) * max;
+          const buf = new Uint32Array(1);
+          while (true) {
+            window.crypto.getRandomValues(buf);
+            if (buf[0] < limit) {
+              return buf[0] % max;
+            }
+          }
         }
-        return arr;
+        return Math.floor(Math.random() * max);
+      }
+
+      function areCellsAdjacent(p1, p2, size) {
+        const r1 = Math.floor(p1 / size);
+        const c1 = p1 % size;
+        const r2 = Math.floor(p2 / size);
+        const c2 = p2 % size;
+        return Math.max(Math.abs(r1 - r2), Math.abs(c1 - c2)) <= 1;
+      }
+
+      let lastStartPos = -1;
+
+      // Dispersed, non-deterministic Schulte generator (CSPRNG + anti-clustering)
+      function generateSchulteNumbers(size) {
+        const total = size * size;
+        const numbers = Array.from({ length: total }, (_, i) => i + 1);
+
+        // 1. Unbiased Cryptographic Fisher-Yates Shuffle
+        for (let i = total - 1; i > 0; i--) {
+          const j = getSecureRandomInt(i + 1);
+          const temp = numbers[i];
+          numbers[i] = numbers[j];
+          numbers[j] = temp;
+        }
+
+        // 2. Anti-clustering: disperse adjacent consecutive numbers (e.g. prevent 4 touching 5)
+        if (size >= 4) {
+          const pos = new Map();
+          for (let i = 0; i < total; i++) {
+            pos.set(numbers[i], i);
+          }
+
+          for (let pass = 0; pass < 35; pass++) {
+            let hasConflict = false;
+            for (let v = 1; v < total; v++) {
+              const p1 = pos.get(v);
+              const p2 = pos.get(v + 1);
+              if (areCellsAdjacent(p1, p2, size)) {
+                hasConflict = true;
+                for (let attempt = 0; attempt < 25; attempt++) {
+                  const targetIdx = getSecureRandomInt(total);
+                  if (areCellsAdjacent(p1, targetIdx, size)) continue;
+
+                  const swappedVal = numbers[targetIdx];
+                  if (v + 2 <= total && areCellsAdjacent(targetIdx, pos.get(v + 2), size)) continue;
+                  if (swappedVal - 1 >= 1 && areCellsAdjacent(p2, pos.get(swappedVal - 1), size)) continue;
+                  if (swappedVal + 1 <= total && areCellsAdjacent(p2, pos.get(swappedVal + 1), size)) continue;
+
+                  // Swap
+                  numbers[p2] = swappedVal;
+                  numbers[targetIdx] = v + 1;
+                  pos.set(v + 1, targetIdx);
+                  pos.set(swappedVal, p2);
+                  break;
+                }
+              }
+            }
+            if (!hasConflict) break;
+          }
+        }
+
+        // 3. Avoid repeating the same starting position ('1') across consecutive rounds
+        const currentStartPos = numbers.indexOf(1);
+        if (lastStartPos >= 0 && currentStartPos === lastStartPos && total > 4) {
+          let altIdx = getSecureRandomInt(total);
+          while (altIdx === currentStartPos) {
+            altIdx = getSecureRandomInt(total);
+          }
+          const otherVal = numbers[altIdx];
+          numbers[currentStartPos] = otherVal;
+          numbers[altIdx] = 1;
+        }
+        lastStartPos = numbers.indexOf(1);
+
+        return numbers;
       }
 
       // Format milliseconds to SS.ss (e.g. 14.85) or M:SS.ss
@@ -1098,9 +1177,8 @@
         gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
         gridEl.style.gridTemplateRows = `repeat(${size}, 1fr)`;
 
-        // Numbers 1 to maxNumber
-        const numbers = Array.from({ length: maxNumber }, (_, i) => i + 1);
-        shuffleArray(numbers);
+        // Generate dispersed, non-deterministic numbers
+        const numbers = generateSchulteNumbers(size);
 
         // Populate cells
         const frag = document.createDocumentFragment();
