@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Таблиці Шульте — Тренажер уваги</title>
+  <title>Таблиці Шульте · Тест кольорів</title>
   
   <!-- iOS & PWA standalone support -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Шульте">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#ffffff" id="theme-color-meta">
-  <meta name="description" content="Швидкий та простий тренажер таблиць Шульте для тренування уваги, пам'яті та периферійного зору.">
+  <meta name="description" content="Швидкий та простий тренажер таблиць Шульте і тесту кольорів (включно з ефектом Струпа) для тренування уваги та швидкості реакції.">
 
   <!-- Inline Favicon & Apple Touch Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Cg fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700' font-size='20' text-anchor='middle' dominant-baseline='central'%3E%3Ctext x='25' y='25'%3E1%3C/text%3E%3Ctext x='50' y='25'%3E2%3C/text%3E%3Ctext x='75' y='25'%3E3%3C/text%3E%3Ctext x='25' y='50'%3E4%3C/text%3E%3Ctext x='50' y='50'%3E5%3C/text%3E%3Ctext x='75' y='50'%3E6%3C/text%3E%3Ctext x='25' y='75'%3E7%3C/text%3E%3Ctext x='50' y='75'%3E8%3C/text%3E%3Ctext x='75' y='75'%3E9%3C/text%3E%3C/g%3E%3C/svg%3E">
@@ -110,12 +110,13 @@
       flex-direction: column;
       height: 100dvh;
       width: 100%;
-      padding-top: max(10px, var(--safe-top));
-      padding-bottom: max(10px, var(--safe-bottom));
-      padding-left: max(14px, var(--safe-left));
-      padding-right: max(14px, var(--safe-right));
+      padding-top: max(8px, var(--safe-top));
+      padding-bottom: max(8px, var(--safe-bottom));
+      padding-left: max(12px, var(--safe-left));
+      padding-right: max(12px, var(--safe-right));
       justify-content: space-between;
       align-items: center;
+      overflow: hidden;
     }
 
     /* Header Bar */
@@ -124,68 +125,62 @@
       max-width: 580px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .header-row-primary {
+    /* Global Unified Nav Row: Tabs + Utility Icons */
+    .global-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       width: 100%;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .target-badge {
+    .mode-tabs {
       display: inline-flex;
-      align-items: baseline;
-      gap: 6px;
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 6px 14px;
-      border-radius: 9999px;
+      background: var(--border-subtle);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 2px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .mode-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: clamp(11.5px, 3vw, 13.5px);
       font-weight: 700;
-      font-size: 15px;
-      border: 1px solid rgba(37,99,235,0.2);
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
     }
 
-    .target-badge span.target-num {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      min-width: 28px;
-      text-align: center;
-      display: inline-block;
-    }
-
-    .timer-display {
-      font-variant-numeric: tabular-nums;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+    .mode-tab-btn.active {
+      background: var(--card-bg);
       color: var(--text);
-      min-width: 80px;
-      text-align: center;
+      box-shadow: var(--shadow-sm);
     }
 
     .actions-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       display: inline-flex;
       justify-content: center;
@@ -193,6 +188,18 @@
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       transition: all 0.15s ease;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+
+    .lang-pill-btn {
+      width: auto;
+      min-width: 36px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text);
     }
 
     .icon-btn:hover {
@@ -207,13 +214,72 @@
     }
 
     .icon-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       stroke-width: 2.2;
       stroke: currentColor;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
+    }
+
+    /* Tab Sub-Headers */
+    .tab-subheader {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .header-row-primary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .target-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid rgba(37,99,235,0.2);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .target-badge span.target-num {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      min-width: 24px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      min-width: 78px;
+      text-align: center;
     }
 
     /* Size Switcher Row */
@@ -222,9 +288,11 @@
       justify-content: space-between;
       align-items: center;
       width: 100%;
+      gap: 8px;
     }
 
-    .size-selector {
+    .size-selector,
+    .segmented-group {
       display: inline-flex;
       background: var(--border-subtle);
       padding: 3px;
@@ -232,31 +300,36 @@
       gap: 2px;
     }
 
-    .size-btn {
+    .size-btn,
+    .seg-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 13px;
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
 
-    .size-btn.active {
+    .size-btn.active,
+    .seg-btn.active {
       background: var(--card-bg);
       color: var(--text);
       box-shadow: var(--shadow-sm);
     }
 
     .best-score-pill {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
 
     .best-score-pill strong {
@@ -264,27 +337,348 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Board Area */
+    /* Color Test Controls */
+    .color-controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .stroop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .stroop-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .stroop-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .stroop-btn.active .stroop-dot {
+      background: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .color-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 30px;
+    }
+
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .speed-control.is-muted {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .speed-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .speed-slider {
+      flex: 1;
+      min-width: 70px;
+      max-width: 180px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 20px;
+    }
+
+    .speed-value {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 40px;
+    }
+
+    /* Board Area (Schulte) */
     .board-container {
       flex: 1;
+      min-height: 0;
       width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
-      margin: 8px 0;
+      margin: 6px 0;
+      overflow: hidden;
     }
 
     .schulte-grid {
       display: grid;
-      width: min(calc(100vw - 28px), calc(100dvh - 165px), 560px);
-      height: min(calc(100vw - 28px), calc(100dvh - 165px), 560px);
+      width: min(calc(100vw - 24px), calc(100dvh - 208px), 530px);
+      height: min(calc(100vw - 24px), calc(100dvh - 208px), 530px);
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
       gap: 6px;
       background: var(--border-subtle);
       padding: 6px;
       border-radius: var(--radius-board);
       box-shadow: var(--shadow-md);
       transition: gap 0.2s ease, width 0.2s ease, height 0.2s ease;
+    }
+
+    /* Color Test Main Stage */
+    .color-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      margin: 6px 0;
+      overflow: hidden;
+    }
+
+    .stimulus-card {
+      flex: 1;
+      min-height: 126px;
+      max-height: 220px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 36px 16px 18px;
+      transition: border-color 0.16s ease, background-color 0.2s ease, box-shadow 0.16s ease;
+    }
+
+    .stimulus-card.card-hit {
+      border-color: var(--success);
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2), var(--shadow-md);
+    }
+
+    .stimulus-card.card-timeout {
+      border-color: var(--error);
+      background: var(--error-light);
+      animation: shake-wrong 0.26s ease-in-out;
+    }
+
+    .stimulus-topbar {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stimulus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stimulus-pill strong {
+      color: var(--text);
+    }
+
+    .stimulus-right-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-finish-inline {
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn-finish-inline:active {
+      transform: scale(0.95);
+    }
+
+    .color-start-prompt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-start-btn {
+      min-width: 170px;
+      padding: 13px 28px;
+    }
+
+    .color-start-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stimulus-word {
+      font-size: clamp(32px, 9vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-align: center;
+      color: var(--text);
+      word-break: break-word;
+      transition: transform 0.1s ease;
+    }
+
+    .countdown-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: var(--border-subtle);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .countdown-track.visible {
+      opacity: 1;
+    }
+
+    .countdown-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--primary);
+      transform-origin: left center;
+      transform: scaleX(1);
+      will-change: transform;
+    }
+
+    .countdown-fill.warn {
+      background: #f59e0b;
+    }
+
+    .countdown-fill.danger {
+      background: var(--error);
+    }
+
+    /* Fixed 2x3 Color Swatch Grid */
+    .color-grid {
+      flex: 1.35;
+      min-height: 156px;
+      max-height: 310px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 10px;
+      transition: opacity 0.18s ease;
+    }
+
+    .color-grid.is-idle {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .color-swatch {
+      border-radius: 16px;
+      border: 2px solid rgba(15, 23, 42, 0.14);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      position: relative;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      outline: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    [data-theme="dark"] .color-swatch {
+      border-color: rgba(248, 250, 252, 0.18);
+    }
+
+    .color-swatch.swatch-light-surface {
+      border-color: rgba(15, 23, 42, 0.30);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.12), var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .color-swatch.swatch-light-surface {
+      border-color: rgba(248, 250, 252, 0.25);
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .color-swatch.swatch-dark-surface {
+      border-color: rgba(248, 250, 252, 0.44);
+      box-shadow: inset 0 0 0 1px rgba(248, 250, 252, 0.2), var(--shadow-sm);
+    }
+
+    .color-swatch:active {
+      transform: scale(0.95);
+    }
+
+    .color-swatch.swatch-correct {
+      box-shadow: 0 0 0 3.5px var(--success), var(--shadow-md) !important;
+      animation: pulse-correct 0.22s ease-out;
+    }
+
+    .color-swatch.swatch-wrong {
+      border-color: var(--error) !important;
+      box-shadow: 0 0 0 3.5px var(--error), var(--shadow-md) !important;
+      animation: shake-wrong 0.28s ease-in-out;
     }
 
     .grid-cell {
@@ -532,27 +926,124 @@
       background: var(--cell-active);
     }
 
-    /* Journal Modal Table */
-    .journal-modal-card {
-      max-width: 440px;
-      max-height: 85dvh;
+    /* Last 5 reactions badges & sparkline (Finish Modal + Journal) */
+    .finish-last-five {
+      margin: -4px 0 16px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
-      padding: 22px 18px;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .finish-last-five-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rt-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .rt-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+    }
+
+    .rt-badge.rt-fast {
+      background: var(--success-light);
+      color: var(--success);
+      border-color: rgba(22, 163, 74, 0.35);
+    }
+
+    .rt-badge.rt-slow {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    [data-theme="dark"] .rt-badge.rt-slow {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .rt-sparkline {
+      width: 48px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Journal Modal Table */
+    .journal-modal-card {
+      max-width: 480px;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
     }
 
     .journal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+    }
+
+    .journal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--border-subtle);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+      margin-bottom: 4px;
+    }
+
+    .journal-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .journal-tab-btn.active {
+      background: var(--card-bg);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
 
     .journal-list-container {
       flex: 1;
       overflow-y: auto;
-      max-height: 48dvh;
-      margin: 10px 0;
+      max-height: 50dvh;
+      margin: 8px 0;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       background: var(--bg);
@@ -605,9 +1096,101 @@
     .tag-size {
       background: var(--border-subtle);
       padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 11.5px;
+      border-radius: 5px;
+      font-size: 11px;
       font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .tag-accent {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tag-acc {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    /* Color Test Journal Cards */
+    .color-journal-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .color-journal-row {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .color-journal-row:last-child {
+      border-bottom: none;
+    }
+
+    .color-journal-row:hover {
+      background: var(--cell-hover);
+    }
+
+    .cj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cj-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cj-tags {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .cj-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cj-metrics {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cj-metric {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cj-metric strong {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .cj-spark-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     .empty-state {
@@ -670,35 +1253,125 @@
       flex-shrink: 0;
     }
 
+    /* Compact mobile tweaks for narrow iPhones (<= 400px) */
+    @media (max-width: 400px) {
+      .mode-tab-btn {
+        padding: 6px 8px;
+        font-size: 11.5px;
+      }
+
+      .icon-btn {
+        width: 33px;
+        height: 33px;
+        border-radius: 9px;
+      }
+
+      .lang-pill-btn {
+        min-width: 33px;
+        padding: 0 6px;
+        font-size: 11px;
+      }
+
+      .actions-group {
+        gap: 4px;
+      }
+
+      .seg-btn, .size-btn {
+        padding: 5px 8px;
+        font-size: 12px;
+      }
+
+      .stroop-btn {
+        padding: 5px 9px;
+        font-size: 12px;
+      }
+    }
+
     /* Landscape optimizations for iPad/iPhone */
     @media (orientation: landscape) and (max-height: 520px) {
       .app-viewport {
         flex-direction: row;
         justify-content: center;
-        gap: 20px;
+        align-items: stretch;
+        gap: 14px;
         padding-top: max(8px, var(--safe-top));
         padding-bottom: max(8px, var(--safe-bottom));
       }
 
       header.top-bar {
-        max-width: 220px;
+        width: 242px;
+        max-width: 242px;
         height: 100%;
         justify-content: center;
+        gap: 8px;
       }
 
-      .header-row-primary, .header-row-secondary {
+      .global-nav {
         flex-direction: column;
         align-items: stretch;
-        gap: 8px;
+        gap: 6px;
+      }
+
+      .mode-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mode-tab-btn {
+        text-align: center;
+        font-size: 11.5px;
+        padding: 6px 5px;
+      }
+
+      .actions-group {
+        justify-content: space-between;
+      }
+
+      .header-row-primary,
+      .header-row-secondary,
+      .color-controls-row,
+      .color-meta-row {
+        flex-wrap: wrap;
+        gap: 6px;
       }
 
       .brand-group {
         justify-content: space-between;
       }
 
+      .board-container,
+      .color-stage {
+        margin: 0;
+        flex: 1;
+        min-width: 0;
+      }
+
       .schulte-grid {
-        width: min(calc(100dvh - 24px), 480px);
-        height: min(calc(100dvh - 24px), 480px);
+        width: min(calc(100dvh - 20px), calc(100vw - 285px), 460px);
+        height: min(calc(100dvh - 20px), calc(100vw - 285px), 460px);
+      }
+
+      .color-stage {
+        max-width: none;
+        gap: 8px;
+      }
+
+      .stimulus-card {
+        flex: 0.8;
+        min-height: 92px;
+        max-height: none;
+        padding: 28px 12px 12px;
+      }
+
+      .stimulus-word {
+        font-size: clamp(26px, 5vw, 42px);
+      }
+
+      .color-grid {
+        flex: 1.25;
+        min-height: 120px;
+        max-height: none;
+        gap: 8px;
       }
 
       footer.bottom-bar {
@@ -710,127 +1383,205 @@
 <body>
 
   <div class="app-viewport">
-    
+
     <!-- Top Header Navigation -->
     <header class="top-bar">
-      <div class="header-row-primary">
-        <div class="brand-group">
-          <div class="target-badge" id="targetBadge" title="Поточна цифра, яку потрібно знайти">
-            <span>Знайди:</span>
-            <span class="target-num" id="targetNum">1</span>
-          </div>
+      <!-- Global Unified Nav: Top Tabs + Utility Controls -->
+      <div class="global-nav">
+        <div class="mode-tabs" id="modeTabs" role="tablist">
+          <button class="mode-tab-btn active" id="tabSchulteBtn" data-tab="schulte" role="tab" aria-selected="true" type="button">Таблиці Шульте</button>
+          <button class="mode-tab-btn" id="tabColorBtn" data-tab="color" role="tab" aria-selected="false" type="button">Тест кольорів</button>
         </div>
 
-        <div class="timer-display" id="timerDisplay">00.00</div>
-
         <div class="actions-group">
-          <button class="icon-btn" id="soundBtn" title="Перемкнути звук" aria-label="Перемкнути звук">
-            <!-- Muted icon by default -->
+          <button class="icon-btn lang-pill-btn" id="langBtn" type="button" title="Мова: UA / EN / RU" aria-label="Мова">UA</button>
+
+          <button class="icon-btn" id="soundBtn" type="button" title="Перемкнути звук" aria-label="Перемкнути звук">
             <svg id="soundMutedIcon" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
             <svg id="soundOnIcon" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           </button>
-          
-          <button class="icon-btn" id="themeBtn" title="Тема (світла / темна)" aria-label="Тема">
+
+          <button class="icon-btn" id="themeBtn" type="button" title="Тема (світла / темна)" aria-label="Тема">
             <svg id="themeMoonIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <svg id="themeSunIcon" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           </button>
 
-          <button class="icon-btn" id="journalBtn" title="Журнал рекордів" aria-label="Журнал">
+          <button class="icon-btn" id="journalBtn" type="button" title="Журнал тренувань" aria-label="Журнал">
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </button>
-
-          <button class="icon-btn" id="restartBtn" title="Почати спочатку (Space)" aria-label="Рестарт">
-            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </button>
         </div>
       </div>
 
-      <div class="header-row-secondary">
-        <div class="size-selector" id="sizeSelector" role="group" aria-label="Розмір сітки">
-          <button class="size-btn" data-size="3">3×3</button>
-          <button class="size-btn" data-size="4">4×4</button>
-          <button class="size-btn active" data-size="5">5×5</button>
-          <button class="size-btn" data-size="6">6×6</button>
+      <!-- Schulte Tab Sub-Header -->
+      <div class="tab-subheader" id="schulteHeader">
+        <div class="header-row-primary">
+          <div class="brand-group">
+            <div class="target-badge" id="targetBadge" title="Поточна цифра, яку потрібно знайти">
+              <span id="findLabel">Знайди:</span>
+              <span class="target-num" id="targetNum">1</span>
+            </div>
+          </div>
+
+          <div class="timer-display" id="timerDisplay">00.00</div>
+
+          <button class="icon-btn" id="restartBtn" type="button" title="Почати спочатку (Space)" aria-label="Рестарт">
+            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
         </div>
 
-        <div class="best-score-pill">
-          <span>Рекорд:</span>
-          <strong id="bestScoreText">--</strong>
+        <div class="header-row-secondary">
+          <div class="size-selector" id="sizeSelector" role="group" aria-label="Розмір сітки">
+            <button class="size-btn" data-size="3" type="button">3×3</button>
+            <button class="size-btn" data-size="4" type="button">4×4</button>
+            <button class="size-btn active" data-size="5" type="button">5×5</button>
+            <button class="size-btn" data-size="6" type="button">6×6</button>
+          </div>
+
+          <div class="best-score-pill">
+            <span id="schulteBestLabel">Рекорд:</span>
+            <strong id="bestScoreText">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Test Tab Sub-Header -->
+      <div class="tab-subheader is-hidden" id="colorHeader">
+        <div class="color-controls-row">
+          <div class="segmented-group" id="colorFormatSelector" role="group" aria-label="Формат раунду">
+            <button class="seg-btn active" data-format="25" type="button">25</button>
+            <button class="seg-btn" data-format="endless" type="button">∞</button>
+          </div>
+
+          <div class="segmented-group" id="colorPaceSelector" role="group" aria-label="Темп">
+            <button class="seg-btn active" id="paceSelfBtn" data-pace="self" type="button">Вільний</button>
+            <button class="seg-btn" id="paceTimedBtn" data-pace="timed" type="button">Таймер</button>
+          </div>
+
+          <button class="stroop-btn" id="stroopToggleBtn" type="button" aria-pressed="false">
+            <span class="stroop-dot" aria-hidden="true"></span>
+            <span id="stroopLabel">Струп</span>
+          </button>
+        </div>
+
+        <div class="color-meta-row">
+          <div class="speed-control is-muted" id="speedControlWrap">
+            <span class="speed-label" id="speedLabel">Швидкість:</span>
+            <input class="speed-slider" id="speedSlider" type="range" min="0.5" max="5.0" step="0.1" value="2.0" aria-label="Швидкість таймера">
+            <span class="speed-value" id="speedValueText">2.0 с</span>
+          </div>
+
+          <div class="best-score-pill">
+            <span id="colorBestLabel">Рекорд:</span>
+            <strong id="colorBestScoreText">--</strong>
+          </div>
         </div>
       </div>
     </header>
 
     <!-- Main Schulte Table Board -->
-    <main class="board-container">
+    <main class="board-container" id="schulteMain">
       <div class="schulte-grid" id="grid" data-size="5"></div>
+    </main>
+
+    <!-- Main Color Test Stage -->
+    <main class="color-stage is-hidden" id="colorMain">
+      <div class="stimulus-card" id="stimulusCard">
+        <div class="stimulus-topbar">
+          <div class="stimulus-pill" id="colorProgressBadge">0 / 25</div>
+          <div class="stimulus-right-group">
+            <div class="stimulus-pill is-hidden" id="colorLiveRtBadge">--</div>
+            <button class="btn-finish-inline is-hidden" id="colorFinishBtn" type="button">Завершити</button>
+          </div>
+        </div>
+
+        <div class="color-start-prompt" id="colorStartPrompt">
+          <button class="btn-primary-large color-start-btn" id="colorStartBtn" type="button">Старт</button>
+          <div class="color-start-hint" id="colorStartHint">Натисни Старт або Space</div>
+        </div>
+
+        <div class="stimulus-word is-hidden" id="colorStimulusWord" aria-live="polite"></div>
+
+        <div class="countdown-track" id="countdownTrack">
+          <div class="countdown-fill" id="countdownFill"></div>
+        </div>
+      </div>
+
+      <div class="color-grid is-idle" id="colorGrid" role="group" aria-label="Палітра кольорів"></div>
     </main>
 
     <!-- Bottom Utility Bar -->
     <footer class="bottom-bar">
       <div class="bottom-hint">
-        <span>Нуль тертя: шукай від 1 до <span id="maxNumHint">25</span>.</span>
+        <span id="bottomHintText">Нуль тертя: шукай від 1 до <span id="maxNumHint">25</span>.</span>
         <button id="pwaHelpBtn" type="button">Додати на екран iPhone</button>
       </div>
     </footer>
 
   </div>
 
-  <!-- Finish Modal Overlay -->
+  <!-- Finish Modal Overlay (Shared for Schulte & Color Test) -->
   <div class="overlay-backdrop" id="finishOverlay" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <div class="modal-title">Чудова робота! 🎉</div>
+      <div class="modal-title" id="finishTitle">Чудова робота! 🎉</div>
       <div class="modal-time-large" id="finishTime">00.00</div>
       <div class="modal-diff" id="finishDiff">Новий рекорд!</div>
 
       <div class="modal-stats" id="finishStats">
         <div class="modal-stat-item">
-          <span class="stat-label">Сер. час реакції</span>
+          <span class="stat-label" id="finishStatLabel1">Сер. час реакції</span>
           <span class="stat-value" id="finishAvgClick">0.00 с/клік</span>
         </div>
       </div>
 
+      <div class="finish-last-five is-hidden" id="finishLastFiveWrap">
+        <span class="finish-last-five-label" id="finishLastFiveLabel">Останні 5 реакцій</span>
+        <div class="rt-badges-row" id="finishLastFiveBadges"></div>
+      </div>
+
       <div class="modal-actions">
-        <button class="btn-primary-large" id="playAgainBtn">
+        <button class="btn-primary-large" id="playAgainBtn" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-          <span>Ще раз (Space)</span>
+          <span id="playAgainText">Ще раз (Space)</span>
         </button>
-        <button class="btn-secondary" id="viewJournalFromFinishBtn">Журнал спроб</button>
+        <button class="btn-secondary" id="viewJournalFromFinishBtn" type="button">Журнал спроб</button>
       </div>
     </div>
   </div>
 
-  <!-- Journal Modal -->
+  <!-- Two-Tab Journal Modal -->
   <div class="overlay-backdrop" id="journalOverlay" role="dialog" aria-modal="true">
     <div class="modal-card journal-modal-card">
       <div class="journal-header">
-        <h3 class="modal-title" style="margin:0;">Журнал тренувань</h3>
-        <button class="icon-btn" id="closeJournalBtn" aria-label="Закрити">
+        <h3 class="modal-title" id="journalModalTitle" style="margin:0;">Журнал тренувань</h3>
+        <button class="icon-btn" id="closeJournalBtn" type="button" aria-label="Закрити">
           <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
+      <div class="journal-tabs" id="journalTabs" role="tablist">
+        <button class="journal-tab-btn active" id="journalTabSchulte" data-jtab="schulte" role="tab" aria-selected="true" type="button">Таблиці Шульте</button>
+        <button class="journal-tab-btn" id="journalTabColor" data-jtab="color" role="tab" aria-selected="false" type="button">Тест кольорів</button>
+      </div>
+
       <div class="journal-list-container">
-        <table class="journal-table">
+        <table class="journal-table" id="schulteJournalTable">
           <thead>
             <tr>
-              <th>Дата</th>
-              <th>Тип</th>
-              <th>Час</th>
-              <th>Сер./клік</th>
+              <th id="jColDate">Дата</th>
+              <th id="jColType">Тип</th>
+              <th id="jColTime">Час</th>
+              <th id="jColAvg">Сер./клік</th>
             </tr>
           </thead>
-          <tbody id="journalTableBody">
-            <!-- Rendered dynamically -->
-          </tbody>
+          <tbody id="journalTableBody"></tbody>
         </table>
-        <div class="empty-state" id="journalEmptyState" style="display:none;">
-          Поки немає збережених спроб.<br>Зіграйте першу гру!
-        </div>
+        <div class="color-journal-list is-hidden" id="colorJournalList"></div>
+        <div class="empty-state" id="journalEmptyState" style="display:none;"></div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-        <button class="btn-secondary" id="clearJournalBtn" style="color:var(--error); font-size:13px; padding:6px 12px;">Очистити</button>
-        <button class="btn-secondary" id="doneJournalBtn" style="font-size:13px; padding:6px 16px;">Готово</button>
+        <button class="btn-secondary" id="clearJournalBtn" type="button" style="color:var(--error); font-size:13px; padding:6px 12px;">Очистити</button>
+        <button class="btn-secondary" id="doneJournalBtn" type="button" style="font-size:13px; padding:6px 16px;">Готово</button>
       </div>
     </div>
   </div>
@@ -838,20 +1589,20 @@
   <!-- iOS PWA Add to Home Screen Sheet -->
   <div class="ios-pwa-sheet" id="pwaSheet">
     <div class="ios-pwa-content">
-      <h3 style="font-size: 18px; font-weight: 700;">Встановити як додаток на iPhone/iPad</h3>
+      <h3 id="pwaTitle" style="font-size: 18px; font-weight: 700;">Встановити як додаток на iPhone/iPad</h3>
       <div class="pwa-step">
         <div class="pwa-step-num">1</div>
-        <div>Натисніть кнопку <strong>«Поділитися»</strong> (іконка <span style="font-size:16px;">⎋</span> або квадрат зі стрілкою вгору) у Safari.</div>
+        <div id="pwaStep1"></div>
       </div>
       <div class="pwa-step">
         <div class="pwa-step-num">2</div>
-        <div>Прокрутіть меню вниз та виберіть <strong>«На початковий екран»</strong> (<span style="font-size:16px;">⊞</span>).</div>
+        <div id="pwaStep2"></div>
       </div>
       <div class="pwa-step">
         <div class="pwa-step-num">3</div>
-        <div>Натисніть <strong>«Додати»</strong> у верхньому правому куті.</div>
+        <div id="pwaStep3"></div>
       </div>
-      <button class="btn-primary-large" id="closePwaSheetBtn" style="margin-top:4px; padding:10px;">Зрозуміло</button>
+      <button class="btn-primary-large" id="closePwaSheetBtn" type="button" style="margin-top:4px; padding:10px;">Зрозуміло</button>
     </div>
   </div>
 
@@ -859,52 +1610,278 @@
     (function () {
       'use strict';
 
-      // State
-      let currentSize = 5;
-      let targetNumber = 1;
-      let maxNumber = 25;
-      let isTimerRunning = false;
-      let startTime = 0;
-      let elapsedTime = 0;
-      let timerRafId = null;
-      let soundEnabled = false;
-      let audioCtx = null;
+      // 3-Language i18n Dictionary (UA / EN / RU)
+      const LANG_ORDER = ['uk', 'en', 'ru'];
+      const LANG_LABELS = { uk: 'UA', en: 'EN', ru: 'RU' };
 
-      // DOM Elements
-      const gridEl = document.getElementById('grid');
-      const targetNumEl = document.getElementById('targetNum');
-      const timerDisplayEl = document.getElementById('timerDisplay');
-      const maxNumHintEl = document.getElementById('maxNumHint');
-      const bestScoreTextEl = document.getElementById('bestScoreText');
-      const sizeSelectorEl = document.getElementById('sizeSelector');
-      const restartBtn = document.getElementById('restartBtn');
-      const soundBtn = document.getElementById('soundBtn');
-      const soundMutedIcon = document.getElementById('soundMutedIcon');
-      const soundOnIcon = document.getElementById('soundOnIcon');
-      const themeBtn = document.getElementById('themeBtn');
-      const themeMoonIcon = document.getElementById('themeMoonIcon');
-      const themeSunIcon = document.getElementById('themeSunIcon');
-      const themeColorMeta = document.getElementById('theme-color-meta');
-      const journalBtn = document.getElementById('journalBtn');
+      const I18N = {
+        uk: {
+          pageTitle: 'Таблиці Шульте · Тест кольорів',
+          tabSchulte: 'Таблиці Шульте',
+          tabColor: 'Тест кольорів',
+          langTitle: 'Мова інтерфейсу (UA / EN / RU)',
+          soundTitle: 'Перемкнути звук',
+          themeTitle: 'Тема (світла / темна)',
+          journalTitle: 'Журнал тренувань',
+          restartTitle: 'Почати спочатку (Space)',
+          targetBadgeTitle: 'Поточна цифра, яку потрібно знайти',
+          closeLabel: 'Закрити',
+          sizeGroupLabel: 'Розмір сітки',
+          formatGroupLabel: 'Формат раунду',
+          paceGroupLabel: 'Темп',
+          paletteGroupLabel: 'Палітра кольорів',
+          speedSliderLabel: 'Швидкість таймера',
+          findLabel: 'Знайди:',
+          bestLabel: 'Рекорд:',
+          secUnit: 'с',
+          msUnit: 'мс',
+          perClick: '/клік',
+          schulteHint: (n) => `Нуль тертя: шукай від 1 до ${n}.`,
+          colorHint: 'Вибери плитку кольору, названого словом.',
+          pwaBtn: 'Додати на екран iPhone',
+          paceSelf: 'Вільний',
+          paceTimed: 'Таймер',
+          stroopLabel: 'Струп',
+          speedLabel: 'Швидкість:',
+          startBtn: 'Старт',
+          startHint: 'Натисни Старт або Space',
+          finishBtn: 'Завершити',
+          avgShort: 'Сер.',
+          bestShort: 'Найкр.',
+          accuracyLabel: 'Точність',
+          hitsLabel: 'Відповіді',
+          lastFiveLabel: 'Останні 5 реакцій',
+          finishTitle: 'Чудова робота! 🎉',
+          finishTimeoutTitle: 'Раунд завершено',
+          firstRecord: '🏆 Перший рекорд встановлено!',
+          newRecordDiff: (diff) => `🏆 Новий рекорд! (-${diff})`,
+          diffFromRecord: (diff, best) => `+${diff} від рекорду (${best})`,
+          allMissedMsg: 'Жодної точної відповіді — спробуйте ще раз!',
+          avgReactionLabel: 'Сер. час реакції',
+          bestReactionLabel: 'Найкраща',
+          playAgain: 'Ще раз (Space)',
+          journalBtnLabel: 'Журнал спроб',
+          journalModalTitle: 'Журнал тренувань',
+          jColDate: 'Дата',
+          jColType: 'Тип',
+          jColTime: 'Час',
+          jColAvg: 'Сер./клік',
+          emptySchulte: 'Поки немає збережених спроб.\nЗіграйте першу таблицю Шульте!',
+          emptyColor: 'Поки немає збережених спроб.\nПройдіть перший тест кольорів!',
+          clearBtn: 'Очистити',
+          doneBtn: 'Готово',
+          confirmClearSchulte: 'Очистити історію «Таблиці Шульте»?',
+          confirmClearColor: 'Очистити історію «Тест кольорів»?',
+          tagFree: 'Вільний',
+          tagStroop: 'Струп',
+          pwaTitle: 'Встановити як додаток на iPhone/iPad',
+          pwaStep1: 'Натисніть кнопку «Поділитися» (⎋ або квадрат зі стрілкою вгору) у Safari.',
+          pwaStep2: 'Прокрутіть меню вниз та виберіть «На початковий екран» (⊞).',
+          pwaStep3: 'Натисніть «Додати» у верхньому правому куті.',
+          pwaClose: 'Зрозуміло'
+        },
+        en: {
+          pageTitle: 'Schulte Tables · Color Test',
+          tabSchulte: 'Schulte Tables',
+          tabColor: 'Color Test',
+          langTitle: 'Language (UA / EN / RU)',
+          soundTitle: 'Toggle sound',
+          themeTitle: 'Theme (Light / Dark)',
+          journalTitle: 'Training Journal',
+          restartTitle: 'Restart (Space)',
+          targetBadgeTitle: 'Current number to find',
+          closeLabel: 'Close',
+          sizeGroupLabel: 'Grid size',
+          formatGroupLabel: 'Round format',
+          paceGroupLabel: 'Pace mode',
+          paletteGroupLabel: 'Color swatches',
+          speedSliderLabel: 'Timer speed',
+          findLabel: 'Find:',
+          bestLabel: 'Best:',
+          secUnit: 's',
+          msUnit: 'ms',
+          perClick: '/tap',
+          schulteHint: (n) => `Zero friction: tap 1 to ${n} in order.`,
+          colorHint: 'Tap the color swatch matching the word.',
+          pwaBtn: 'Add to iPhone Home Screen',
+          paceSelf: 'Free',
+          paceTimed: 'Timed',
+          stroopLabel: 'Stroop',
+          speedLabel: 'Speed:',
+          startBtn: 'Start',
+          startHint: 'Press Start or Space',
+          finishBtn: 'Finish',
+          avgShort: 'Avg',
+          bestShort: 'Best',
+          accuracyLabel: 'Accuracy',
+          hitsLabel: 'Hits',
+          lastFiveLabel: 'Last 5 reactions',
+          finishTitle: 'Great job! 🎉',
+          finishTimeoutTitle: 'Round complete',
+          firstRecord: '🏆 First record set!',
+          newRecordDiff: (diff) => `🏆 New record! (-${diff})`,
+          diffFromRecord: (diff, best) => `+${diff} from record (${best})`,
+          allMissedMsg: 'No hits recorded — give it another try!',
+          avgReactionLabel: 'Avg reaction',
+          bestReactionLabel: 'Best',
+          playAgain: 'Play Again (Space)',
+          journalBtnLabel: 'Journal',
+          journalModalTitle: 'Training Journal',
+          jColDate: 'Date',
+          jColType: 'Type',
+          jColTime: 'Time',
+          jColAvg: 'Avg/tap',
+          emptySchulte: 'No Schulte sessions yet.\nPlay your first table!',
+          emptyColor: 'No Color Test sessions yet.\nComplete your first round!',
+          clearBtn: 'Clear',
+          doneBtn: 'Done',
+          confirmClearSchulte: 'Clear "Schulte Tables" history?',
+          confirmClearColor: 'Clear "Color Test" history?',
+          tagFree: 'Free',
+          tagStroop: 'Stroop',
+          pwaTitle: 'Install as App on iPhone/iPad',
+          pwaStep1: 'Tap the "Share" button (⎋ or square with upward arrow) in Safari.',
+          pwaStep2: 'Scroll down and choose "Add to Home Screen" (⊞).',
+          pwaStep3: 'Tap "Add" in the top-right corner.',
+          pwaClose: 'Got it'
+        },
+        ru: {
+          pageTitle: 'Таблицы Шульте · Тест цветов',
+          tabSchulte: 'Таблицы Шульте',
+          tabColor: 'Тест цветов',
+          langTitle: 'Язык интерфейса (UA / EN / RU)',
+          soundTitle: 'Переключить звук',
+          themeTitle: 'Тема (светлая / тёмная)',
+          journalTitle: 'Журнал тренировок',
+          restartTitle: 'Начать заново (Space)',
+          targetBadgeTitle: 'Текущая цифра для поиска',
+          closeLabel: 'Закрыть',
+          sizeGroupLabel: 'Размер сетки',
+          formatGroupLabel: 'Формат раунда',
+          paceGroupLabel: 'Темп',
+          paletteGroupLabel: 'Палитра цветов',
+          speedSliderLabel: 'Скорость таймера',
+          findLabel: 'Найди:',
+          bestLabel: 'Рекорд:',
+          secUnit: 'с',
+          msUnit: 'мс',
+          perClick: '/клик',
+          schulteHint: (n) => `Ноль трения: ищи от 1 до ${n}.`,
+          colorHint: 'Нажми плитку цвета, названного словом.',
+          pwaBtn: 'Добавить на экран iPhone',
+          paceSelf: 'Свободный',
+          paceTimed: 'Таймер',
+          stroopLabel: 'Струп',
+          speedLabel: 'Скорость:',
+          startBtn: 'Старт',
+          startHint: 'Нажми Старт или Space',
+          finishBtn: 'Завершить',
+          avgShort: 'Сред.',
+          bestShort: 'Лучш.',
+          accuracyLabel: 'Точность',
+          hitsLabel: 'Ответы',
+          lastFiveLabel: 'Последние 5 реакций',
+          finishTitle: 'Отличная работа! 🎉',
+          finishTimeoutTitle: 'Раунд завершён',
+          firstRecord: '🏆 Первый рекорд установлен!',
+          newRecordDiff: (diff) => `🏆 Новый рекорд! (-${diff})`,
+          diffFromRecord: (diff, best) => `+${diff} от рекорда (${best})`,
+          allMissedMsg: 'Ни одного точного попадания — попробуйте ещё раз!',
+          avgReactionLabel: 'Сред. реакция',
+          bestReactionLabel: 'Лучшая',
+          playAgain: 'Ещё раз (Space)',
+          journalBtnLabel: 'Журнал попыток',
+          journalModalTitle: 'Журнал тренировок',
+          jColDate: 'Дата',
+          jColType: 'Тип',
+          jColTime: 'Время',
+          jColAvg: 'Сред./клик',
+          emptySchulte: 'Пока нет сохранённых попыток.\nСыграйте первую таблицу Шульте!',
+          emptyColor: 'Пока нет сохранённых попыток.\nПройдите первый тест цветов!',
+          clearBtn: 'Очистить',
+          doneBtn: 'Готово',
+          confirmClearSchulte: 'Очистить историю «Таблицы Шульте»?',
+          confirmClearColor: 'Очистить историю «Тест цветов»?',
+          tagFree: 'Свободный',
+          tagStroop: 'Струп',
+          pwaTitle: 'Установить как приложение на iPhone/iPad',
+          pwaStep1: 'Нажмите кнопку «Поделиться» (⎋ или квадрат со стрелкой вверх) в Safari.',
+          pwaStep2: 'Прокрутите меню вниз и выберите «На экран „Домой“» (⊞).',
+          pwaStep3: 'Нажмите «Добавить» в правом верхнем углу.',
+          pwaClose: 'Понятно'
+        }
+      };
 
-      // Modals
-      const finishOverlay = document.getElementById('finishOverlay');
-      const finishTimeEl = document.getElementById('finishTime');
-      const finishDiffEl = document.getElementById('finishDiff');
-      const finishAvgClickEl = document.getElementById('finishAvgClick');
-      const playAgainBtn = document.getElementById('playAgainBtn');
-      const viewJournalFromFinishBtn = document.getElementById('viewJournalFromFinishBtn');
+      // Color Science Helpers (CIE76 Lab distance + WCAG 2.1 relative luminance & contrast)
+      function hexToRgb(hex) {
+        const n = parseInt(hex.slice(1), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
 
-      const journalOverlay = document.getElementById('journalOverlay');
-      const journalTableBody = document.getElementById('journalTableBody');
-      const journalEmptyState = document.getElementById('journalEmptyState');
-      const closeJournalBtn = document.getElementById('closeJournalBtn');
-      const doneJournalBtn = document.getElementById('doneJournalBtn');
-      const clearJournalBtn = document.getElementById('clearJournalBtn');
+      function srgbToLinear(c) {
+        const v = c / 255;
+        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      }
 
-      const pwaHelpBtn = document.getElementById('pwaHelpBtn');
-      const pwaSheet = document.getElementById('pwaSheet');
-      const closePwaSheetBtn = document.getElementById('closePwaSheetBtn');
+      function relativeLuminance(hex) {
+        const rgb = hexToRgb(hex);
+        return 0.2126 * srgbToLinear(rgb[0]) + 0.7152 * srgbToLinear(rgb[1]) + 0.0722 * srgbToLinear(rgb[2]);
+      }
+
+      function wcagContrastRatio(hex1, hex2) {
+        const l1 = relativeLuminance(hex1);
+        const l2 = relativeLuminance(hex2);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+
+      function hexToLab(hex) {
+        const rgb = hexToRgb(hex);
+        const r = srgbToLinear(rgb[0]);
+        const g = srgbToLinear(rgb[1]);
+        const b = srgbToLinear(rgb[2]);
+        let x = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047;
+        let y = (0.2126729 * r + 0.7151522 * g + 0.0721750 * b) / 1.00000;
+        let z = (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883;
+        const f = (t) => (t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116));
+        x = f(x); y = f(y); z = f(z);
+        return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+      }
+
+      function deltaE(lab1, lab2) {
+        return Math.hypot(lab1[0] - lab2[0], lab1[1] - lab2[1], lab1[2] - lab2[2]);
+      }
+
+      // Exact 25-Color Dictionary (UA / EN / RU)
+      const COLOR_DICT = [
+        { id: 'red',        hex: '#E53935', uk: 'Червоний',     en: 'Red',        ru: 'Красный' },
+        { id: 'blue',       hex: '#1E56D9', uk: 'Синій',        en: 'Blue',       ru: 'Синий' },
+        { id: 'green',      hex: '#1F9D49', uk: 'Зелений',      en: 'Green',      ru: 'Зелёный' },
+        { id: 'yellow',     hex: '#FACC15', uk: 'Жовтий',       en: 'Yellow',     ru: 'Жёлтый' },
+        { id: 'orange',     hex: '#F97316', uk: 'Помаранчевий', en: 'Orange',     ru: 'Оранжевый' },
+        { id: 'purple',     hex: '#7C3AED', uk: 'Фіолетовий',   en: 'Purple',     ru: 'Фиолетовый' },
+        { id: 'turquoise',  hex: '#14B8A6', uk: 'Бірюзовий',    en: 'Turquoise',  ru: 'Бирюзовый' },
+        { id: 'pink',       hex: '#EC4899', uk: 'Рожевий',      en: 'Pink',       ru: 'Розовый' },
+        { id: 'brown',      hex: '#7B4B2A', uk: 'Коричневий',   en: 'Brown',      ru: 'Коричневый' },
+        { id: 'lime',       hex: '#84CC16', uk: 'Салатовий',    en: 'Lime',       ru: 'Салатовый' },
+        { id: 'sky',        hex: '#38BDF8', uk: 'Блакитний',    en: 'Sky Blue',   ru: 'Голубой' },
+        { id: 'burgundy',   hex: '#881337', uk: 'Бордовий',     en: 'Burgundy',   ru: 'Бордовый' },
+        { id: 'gold',       hex: '#D4A017', uk: 'Золотий',      en: 'Gold',       ru: 'Золотой' },
+        { id: 'gray',       hex: '#6B7280', uk: 'Сірий',        en: 'Gray',       ru: 'Серый' },
+        { id: 'black',      hex: '#111827', uk: 'Чорний',       en: 'Black',      ru: 'Чёрный' },
+        { id: 'white',      hex: '#FFFFFF', uk: 'Білий',        en: 'White',      ru: 'Белый' },
+        { id: 'olive',      hex: '#556B2F', uk: 'Оливковий',    en: 'Olive',      ru: 'Оливковый' },
+        { id: 'beige',      hex: '#E6D5B8', uk: 'Бежевий',      en: 'Beige',      ru: 'Бежевый' },
+        { id: 'indigo',     hex: '#312E81', uk: 'Індиго',       en: 'Indigo',     ru: 'Индиго' },
+        { id: 'lavender',   hex: '#B7A6F6', uk: 'Лавандовий',   en: 'Lavender',   ru: 'Лавандовый' },
+        { id: 'coral',      hex: '#FF6F61', uk: 'Кораловий',    en: 'Coral',      ru: 'Коралловый' },
+        { id: 'mint',       hex: '#6EE7B7', uk: "М'ятний",      en: 'Mint',       ru: 'Мятный' },
+        { id: 'lilac',      hex: '#D397E8', uk: 'Бузковий',     en: 'Lilac',      ru: 'Сиреневый' },
+        { id: 'peach',      hex: '#FDBA8C', uk: 'Персиковий',   en: 'Peach',      ru: 'Персиковый' },
+        { id: 'terracotta', hex: '#C2593F', uk: 'Теракотовий',  en: 'Terracotta', ru: 'Терракотовый' }
+      ].map((c) => Object.assign(c, {
+        lab: hexToLab(c.hex),
+        lum: relativeLuminance(c.hex)
+      }));
 
       // Cryptographically secure, unbiased random integer in [0, max - 1]
       function getSecureRandomInt(max) {
@@ -921,82 +1898,228 @@
         return Math.floor(Math.random() * max);
       }
 
-      function areCellsAdjacent(p1, p2, size) {
-        const r1 = Math.floor(p1 / size);
-        const c1 = p1 % size;
-        const r2 = Math.floor(p2 / size);
-        const c2 = p2 % size;
-        return Math.max(Math.abs(r1 - r2), Math.abs(c1 - c2)) <= 1;
+      function secureShuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = getSecureRandomInt(i + 1);
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
       }
 
-      let lastStartPos = -1;
-
-      // Dispersed, non-deterministic Schulte generator (CSPRNG + anti-clustering)
-      function generateSchulteNumbers(size) {
-        const total = size * size;
-        const numbers = Array.from({ length: total }, (_, i) => i + 1);
-
-        // 1. Unbiased Cryptographic Fisher-Yates Shuffle
-        for (let i = total - 1; i > 0; i--) {
-          const j = getSecureRandomInt(i + 1);
-          const temp = numbers[i];
-          numbers[i] = numbers[j];
-          numbers[j] = temp;
+      // Build CSPRNG 25-color permutation avoiding immediate repeat of avoidFirstIndex
+      function buildColorBag(avoidFirstIndex) {
+        const bag = Array.from({ length: COLOR_DICT.length }, (_, i) => i);
+        secureShuffle(bag);
+        if (avoidFirstIndex >= 0 && bag[0] === avoidFirstIndex) {
+          const swapIdx = 1 + getSecureRandomInt(bag.length - 1);
+          const tmp = bag[0];
+          bag[0] = bag[swapIdx];
+          bag[swapIdx] = tmp;
         }
+        return bag;
+      }
 
-        // 2. Anti-clustering: disperse adjacent consecutive numbers (e.g. prevent 4 touching 5)
-        if (size >= 4) {
-          const pos = new Map();
-          for (let i = 0; i < total; i++) {
-            pos.set(numbers[i], i);
+      // Select 6 unique swatches (target at CSPRNG-random slot + 5 perceptually distinct distractors)
+      function selectColorPalette(targetIndex) {
+        const target = COLOR_DICT[targetIndex];
+        const thresholds = [28, 22, 16, 0];
+        let distractors = [];
+
+        for (let tIdx = 0; tIdx < thresholds.length && distractors.length < 5; tIdx++) {
+          const minDE = thresholds[tIdx];
+          const candidates = [];
+          for (let i = 0; i < COLOR_DICT.length; i++) {
+            if (i !== targetIndex) candidates.push(i);
           }
+          secureShuffle(candidates);
 
-          for (let pass = 0; pass < 35; pass++) {
-            let hasConflict = false;
-            for (let v = 1; v < total; v++) {
-              const p1 = pos.get(v);
-              const p2 = pos.get(v + 1);
-              if (areCellsAdjacent(p1, p2, size)) {
-                hasConflict = true;
-                for (let attempt = 0; attempt < 25; attempt++) {
-                  const targetIdx = getSecureRandomInt(total);
-                  if (areCellsAdjacent(p1, targetIdx, size)) continue;
-
-                  const swappedVal = numbers[targetIdx];
-                  if (v + 2 <= total && areCellsAdjacent(targetIdx, pos.get(v + 2), size)) continue;
-                  if (swappedVal - 1 >= 1 && areCellsAdjacent(p2, pos.get(swappedVal - 1), size)) continue;
-                  if (swappedVal + 1 <= total && areCellsAdjacent(p2, pos.get(swappedVal + 1), size)) continue;
-
-                  // Swap
-                  numbers[p2] = swappedVal;
-                  numbers[targetIdx] = v + 1;
-                  pos.set(v + 1, targetIdx);
-                  pos.set(swappedVal, p2);
-                  break;
-                }
+          const picked = tIdx === 0 ? [] : distractors.slice();
+          for (let c = 0; c < candidates.length && picked.length < 5; c++) {
+            const idx = candidates[c];
+            if (picked.includes(idx)) continue;
+            const candLab = COLOR_DICT[idx].lab;
+            if (deltaE(target.lab, candLab) < minDE) continue;
+            let tooClose = false;
+            for (let p = 0; p < picked.length; p++) {
+              if (deltaE(COLOR_DICT[picked[p]].lab, candLab) < minDE) {
+                tooClose = true;
+                break;
               }
             }
-            if (!hasConflict) break;
+            if (!tooClose) picked.push(idx);
           }
+          distractors = picked;
         }
 
-        // 3. Avoid repeating the same starting position ('1') across consecutive rounds
-        const currentStartPos = numbers.indexOf(1);
-        if (lastStartPos >= 0 && currentStartPos === lastStartPos && total > 4) {
-          let altIdx = getSecureRandomInt(total);
-          while (altIdx === currentStartPos) {
-            altIdx = getSecureRandomInt(total);
+        const palette = new Array(6);
+        const targetSlot = getSecureRandomInt(6);
+        palette[targetSlot] = target;
+        let dPos = 0;
+        for (let s = 0; s < 6; s++) {
+          if (s !== targetSlot) {
+            palette[s] = COLOR_DICT[distractors[dPos++]];
           }
-          const otherVal = numbers[altIdx];
-          numbers[currentStartPos] = otherVal;
-          numbers[altIdx] = 1;
         }
-        lastStartPos = numbers.indexOf(1);
-
-        return numbers;
+        return palette;
       }
 
-      // Format milliseconds to SS.ss (e.g. 14.85) or M:SS.ss
+      // Pick a contrast-safe Stroop ink color (!== target, WCAG contrast >= 3.2 against card surface)
+      function pickStroopInk(targetIndex, isDark) {
+        const bgHex = isDark ? '#131B2E' : '#FFFFFF';
+        const eligible = [];
+        for (let i = 0; i < COLOR_DICT.length; i++) {
+          if (i === targetIndex) continue;
+          if (wcagContrastRatio(COLOR_DICT[i].hex, bgHex) >= 3.2) {
+            eligible.push(COLOR_DICT[i]);
+          }
+        }
+        if (eligible.length === 0) return null;
+        return eligible[getSecureRandomInt(eligible.length)];
+      }
+
+      // Global & Tab State
+      let currentLang = 'uk';
+      let activeTab = 'schulte';
+      let activeJournalTab = 'schulte';
+      let finishModalMode = 'schulte';
+      let soundEnabled = false;
+      let audioCtx = null;
+      let finishActionLockUntil = 0;
+
+      // Schulte State
+      let currentSize = 5;
+      let targetNumber = 1;
+      let maxNumber = 25;
+      let isTimerRunning = false;
+      let startTime = 0;
+      let elapsedTime = 0;
+      let timerRafId = null;
+      let lastStartPos = -1;
+
+      // Color Test State
+      let colorFormat = '25';      // '25' | 'endless'
+      let colorPace = 'self';      // 'self' | 'timed'
+      let colorSpeedSec = 2.0;     // 0.5 .. 5.0
+      let colorStroop = false;
+      let colorActive = false;
+      let colorQueue = [];
+      let colorLastIndex = -1;
+      let colorCurrentIndex = -1;
+      let colorCurrentTarget = null;
+      let colorCurrentStroop = null;
+      let colorWordStart = 0;
+      let colorCountdownRaf = null;
+      let colorReactions = [];
+      let colorHits = 0;
+      let colorMisses = 0;
+      let colorTotalShown = 0;
+      let colorCardFlashTimer = null;
+
+      // DOM Elements — Global Nav
+      const modeTabsEl = document.getElementById('modeTabs');
+      const tabSchulteBtn = document.getElementById('tabSchulteBtn');
+      const tabColorBtn = document.getElementById('tabColorBtn');
+      const langBtn = document.getElementById('langBtn');
+      const soundBtn = document.getElementById('soundBtn');
+      const soundMutedIcon = document.getElementById('soundMutedIcon');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const themeBtn = document.getElementById('themeBtn');
+      const themeMoonIcon = document.getElementById('themeMoonIcon');
+      const themeSunIcon = document.getElementById('themeSunIcon');
+      const themeColorMeta = document.getElementById('theme-color-meta');
+      const journalBtn = document.getElementById('journalBtn');
+
+      // DOM Elements — Schulte
+      const schulteHeaderEl = document.getElementById('schulteHeader');
+      const schulteMainEl = document.getElementById('schulteMain');
+      const gridEl = document.getElementById('grid');
+      const targetBadgeEl = document.getElementById('targetBadge');
+      const findLabelEl = document.getElementById('findLabel');
+      const targetNumEl = document.getElementById('targetNum');
+      const timerDisplayEl = document.getElementById('timerDisplay');
+      const schulteBestLabelEl = document.getElementById('schulteBestLabel');
+      const bestScoreTextEl = document.getElementById('bestScoreText');
+      const sizeSelectorEl = document.getElementById('sizeSelector');
+      const restartBtn = document.getElementById('restartBtn');
+
+      // DOM Elements — Color Test
+      const colorHeaderEl = document.getElementById('colorHeader');
+      const colorMainEl = document.getElementById('colorMain');
+      const colorFormatSelectorEl = document.getElementById('colorFormatSelector');
+      const colorPaceSelectorEl = document.getElementById('colorPaceSelector');
+      const paceSelfBtn = document.getElementById('paceSelfBtn');
+      const paceTimedBtn = document.getElementById('paceTimedBtn');
+      const stroopToggleBtn = document.getElementById('stroopToggleBtn');
+      const stroopLabelEl = document.getElementById('stroopLabel');
+      const speedControlWrapEl = document.getElementById('speedControlWrap');
+      const speedLabelEl = document.getElementById('speedLabel');
+      const speedSliderEl = document.getElementById('speedSlider');
+      const speedValueTextEl = document.getElementById('speedValueText');
+      const colorBestLabelEl = document.getElementById('colorBestLabel');
+      const colorBestScoreTextEl = document.getElementById('colorBestScoreText');
+      const stimulusCardEl = document.getElementById('stimulusCard');
+      const colorProgressBadgeEl = document.getElementById('colorProgressBadge');
+      const colorLiveRtBadgeEl = document.getElementById('colorLiveRtBadge');
+      const colorFinishBtn = document.getElementById('colorFinishBtn');
+      const colorStartPromptEl = document.getElementById('colorStartPrompt');
+      const colorStartBtn = document.getElementById('colorStartBtn');
+      const colorStartHintEl = document.getElementById('colorStartHint');
+      const colorStimulusWordEl = document.getElementById('colorStimulusWord');
+      const countdownTrackEl = document.getElementById('countdownTrack');
+      const countdownFillEl = document.getElementById('countdownFill');
+      const colorGridEl = document.getElementById('colorGrid');
+
+      // DOM Elements — Footer & Modals
+      const bottomHintTextEl = document.getElementById('bottomHintText');
+      const pwaHelpBtn = document.getElementById('pwaHelpBtn');
+      const pwaSheet = document.getElementById('pwaSheet');
+      const pwaTitleEl = document.getElementById('pwaTitle');
+      const pwaStep1El = document.getElementById('pwaStep1');
+      const pwaStep2El = document.getElementById('pwaStep2');
+      const pwaStep3El = document.getElementById('pwaStep3');
+      const closePwaSheetBtn = document.getElementById('closePwaSheetBtn');
+
+      const finishOverlay = document.getElementById('finishOverlay');
+      const finishTitleEl = document.getElementById('finishTitle');
+      const finishTimeEl = document.getElementById('finishTime');
+      const finishDiffEl = document.getElementById('finishDiff');
+      const finishStatsEl = document.getElementById('finishStats');
+      const finishLastFiveWrapEl = document.getElementById('finishLastFiveWrap');
+      const finishLastFiveLabelEl = document.getElementById('finishLastFiveLabel');
+      const finishLastFiveBadgesEl = document.getElementById('finishLastFiveBadges');
+      const playAgainBtn = document.getElementById('playAgainBtn');
+      const playAgainTextEl = document.getElementById('playAgainText');
+      const viewJournalFromFinishBtn = document.getElementById('viewJournalFromFinishBtn');
+
+      const journalOverlay = document.getElementById('journalOverlay');
+      const journalModalTitleEl = document.getElementById('journalModalTitle');
+      const journalTabsEl = document.getElementById('journalTabs');
+      const journalTabSchulteBtn = document.getElementById('journalTabSchulte');
+      const journalTabColorBtn = document.getElementById('journalTabColor');
+      const schulteJournalTableEl = document.getElementById('schulteJournalTable');
+      const jColDateEl = document.getElementById('jColDate');
+      const jColTypeEl = document.getElementById('jColType');
+      const jColTimeEl = document.getElementById('jColTime');
+      const jColAvgEl = document.getElementById('jColAvg');
+      const journalTableBody = document.getElementById('journalTableBody');
+      const colorJournalListEl = document.getElementById('colorJournalList');
+      const journalEmptyState = document.getElementById('journalEmptyState');
+      const closeJournalBtn = document.getElementById('closeJournalBtn');
+      const doneJournalBtn = document.getElementById('doneJournalBtn');
+      const clearJournalBtn = document.getElementById('clearJournalBtn');
+
+      function t(key) {
+        const pack = I18N[currentLang] || I18N.uk;
+        return pack[key];
+      }
+
+      function isDarkTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+      }
+
+      // Formatting Helpers
       function formatTime(ms) {
         const totalSeconds = ms / 1000;
         const minutes = Math.floor(totalSeconds / 60);
@@ -1008,7 +2131,6 @@
         return seconds.toFixed(2);
       }
 
-      // Format Date for Journal
       function formatDate(timestamp) {
         const d = new Date(timestamp);
         const day = String(d.getDate()).padStart(2, '0');
@@ -1038,13 +2160,11 @@
           if (!audioCtx) return;
 
           const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-
           if (type === 'correct') {
-            // Subtle crisp high pitch click
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
             osc.type = 'sine';
             osc.frequency.setValueAtTime(880, now);
             osc.frequency.exponentialRampToValueAtTime(1320, now + 0.05);
@@ -1053,7 +2173,10 @@
             osc.start(now);
             osc.stop(now + 0.05);
           } else if (type === 'wrong') {
-            // Low subtle buzz
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(220, now);
             osc.frequency.linearRampToValueAtTime(140, now + 0.08);
@@ -1061,8 +2184,21 @@
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
             osc.start(now);
             osc.stop(now + 0.08);
+          } else if (type === 'timeout') {
+            [330, 220].forEach((freq, idx) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.type = 'sine';
+              const startAt = now + idx * 0.075;
+              osc.frequency.setValueAtTime(freq, startAt);
+              gain.gain.setValueAtTime(0.11, startAt);
+              gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.09);
+              osc.start(startAt);
+              osc.stop(startAt + 0.09);
+            });
           } else if (type === 'finish') {
-            // Fanfare harmonic chord
             [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
               const chordOsc = audioCtx.createOscillator();
               const chordGain = audioCtx.createGain();
@@ -1077,11 +2213,11 @@
             });
           }
         } catch (e) {
-          // Audio fails gracefully without console crashes
+          // Audio fails gracefully
         }
       }
 
-      // Storage Helpers
+      // Backward-Compatible Storage Helpers
       function getBestTime(size) {
         const val = localStorage.getItem(`shulte_best_${size}x${size}`);
         return val ? parseFloat(val) : null;
@@ -1104,32 +2240,173 @@
         try {
           const list = getJournal();
           list.unshift(entry);
-          if (list.length > 60) list.pop(); // keep last 60 games
+          if (list.length > 60) list.pop();
           localStorage.setItem('shulte_journal_v1', JSON.stringify(list));
-        } catch (e) {
-          // storage quota fails gracefully
+        } catch (e) {}
+      }
+
+      function getColorBestKey(format, pace, speedSec, stroop) {
+        const paceTag = pace === 'timed' ? `timed_${speedSec.toFixed(1)}` : 'self';
+        const stroopTag = stroop ? 'stroop' : 'plain';
+        return `color_best_${format}_${paceTag}_${stroopTag}`;
+      }
+
+      function getColorBest(format, pace, speedSec, stroop) {
+        const val = localStorage.getItem(getColorBestKey(format, pace, speedSec, stroop));
+        return val ? parseFloat(val) : null;
+      }
+
+      function setColorBest(format, pace, speedSec, stroop, avgMs) {
+        localStorage.setItem(getColorBestKey(format, pace, speedSec, stroop), String(avgMs));
+      }
+
+      function getColorJournal() {
+        try {
+          const raw = localStorage.getItem('color_journal_v1');
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
         }
+      }
+
+      function saveColorJournalEntry(entry) {
+        try {
+          const list = getColorJournal();
+          list.unshift(entry);
+          if (list.length > 60) list.pop();
+          localStorage.setItem('color_journal_v1', JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      // Reaction Badges + Inline SVG Sparkline Helper (used by Finish Modal & Color Journal)
+      function appendReactionBadgesAndSparkline(container, lastFiveMs, includeUnit) {
+        container.replaceChildren();
+        if (!Array.isArray(lastFiveMs) || lastFiveMs.length === 0) return;
+
+        const minVal = Math.min(...lastFiveMs);
+        const maxVal = Math.max(...lastFiveMs);
+        const highlightExtremes = lastFiveMs.length >= 2 && minVal !== maxVal;
+        const unit = includeUnit ? ` ${t('msUnit')}` : '';
+
+        lastFiveMs.forEach((ms) => {
+          const badge = document.createElement('span');
+          badge.className = 'rt-badge';
+          if (highlightExtremes && ms === minVal) badge.classList.add('rt-fast');
+          else if (highlightExtremes && ms === maxVal) badge.classList.add('rt-slow');
+          badge.textContent = `${ms}${unit}`;
+          container.appendChild(badge);
+        });
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'rt-sparkline');
+        svg.setAttribute('viewBox', '0 0 48 18');
+        svg.setAttribute('aria-hidden', 'true');
+
+        const n = lastFiveMs.length;
+        const span = maxVal - minVal;
+        const pts = lastFiveMs.map((ms, idx) => {
+          const x = n === 1 ? 24 : 4 + (idx * 40) / (n - 1);
+          const norm = span === 0 ? 0.5 : (ms - minVal) / span;
+          const y = 14.5 - norm * 11;
+          return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), ms };
+        });
+
+        if (pts.length >= 2) {
+          const poly = document.createElementNS(svgNS, 'polyline');
+          poly.setAttribute('fill', 'none');
+          poly.setAttribute('stroke', 'var(--primary)');
+          poly.setAttribute('stroke-width', '1.8');
+          poly.setAttribute('stroke-linecap', 'round');
+          poly.setAttribute('stroke-linejoin', 'round');
+          poly.setAttribute('points', pts.map((p) => `${p.x},${p.y}`).join(' '));
+          svg.appendChild(poly);
+        }
+
+        pts.forEach((p) => {
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', String(p.x));
+          dot.setAttribute('cy', String(p.y));
+          dot.setAttribute('r', '2.1');
+          let fill = 'var(--primary)';
+          if (highlightExtremes && p.ms === minVal) fill = '#16a34a';
+          else if (highlightExtremes && p.ms === maxVal) fill = '#f59e0b';
+          dot.setAttribute('fill', fill);
+          svg.appendChild(dot);
+        });
+
+        container.appendChild(svg);
+      }
+
+      // ================= SCHULTE TABLE ENGINE =================
+      function areCellsAdjacent(p1, p2, size) {
+        const r1 = Math.floor(p1 / size);
+        const c1 = p1 % size;
+        const r2 = Math.floor(p2 / size);
+        const c2 = p2 % size;
+        return Math.max(Math.abs(r1 - r2), Math.abs(c1 - c2)) <= 1;
+      }
+
+      function generateSchulteNumbers(size) {
+        const total = size * size;
+        const numbers = Array.from({ length: total }, (_, i) => i + 1);
+        secureShuffle(numbers);
+
+        if (size >= 4) {
+          const pos = new Map();
+          for (let i = 0; i < total; i++) pos.set(numbers[i], i);
+
+          for (let pass = 0; pass < 35; pass++) {
+            let hasConflict = false;
+            for (let v = 1; v < total; v++) {
+              const p1 = pos.get(v);
+              const p2 = pos.get(v + 1);
+              if (areCellsAdjacent(p1, p2, size)) {
+                hasConflict = true;
+                for (let attempt = 0; attempt < 25; attempt++) {
+                  const targetIdx = getSecureRandomInt(total);
+                  if (areCellsAdjacent(p1, targetIdx, size)) continue;
+                  const swappedVal = numbers[targetIdx];
+                  if (v + 2 <= total && areCellsAdjacent(targetIdx, pos.get(v + 2), size)) continue;
+                  if (swappedVal - 1 >= 1 && areCellsAdjacent(p2, pos.get(swappedVal - 1), size)) continue;
+                  if (swappedVal + 1 <= total && areCellsAdjacent(p2, pos.get(swappedVal + 1), size)) continue;
+
+                  numbers[p2] = swappedVal;
+                  numbers[targetIdx] = v + 1;
+                  pos.set(v + 1, targetIdx);
+                  pos.set(swappedVal, p2);
+                  break;
+                }
+              }
+            }
+            if (!hasConflict) break;
+          }
+        }
+
+        const currentStartPos = numbers.indexOf(1);
+        if (lastStartPos >= 0 && currentStartPos === lastStartPos && total > 4) {
+          let altIdx = getSecureRandomInt(total);
+          while (altIdx === currentStartPos) altIdx = getSecureRandomInt(total);
+          const otherVal = numbers[altIdx];
+          numbers[currentStartPos] = otherVal;
+          numbers[altIdx] = 1;
+        }
+        lastStartPos = numbers.indexOf(1);
+        return numbers;
       }
 
       function updateBestDisplay() {
         const best = getBestTime(currentSize);
-        if (best !== null) {
-          bestScoreTextEl.textContent = formatTime(best) + ' с';
-        } else {
-          bestScoreTextEl.textContent = '--';
-        }
+        bestScoreTextEl.textContent = best !== null ? `${formatTime(best)} ${t('secUnit')}` : '--';
       }
 
-      // Timer Loop
       function startTimer() {
         if (isTimerRunning) return;
         isTimerRunning = true;
         startTime = performance.now();
 
         if (typeof window.gtag === 'function') {
-          window.gtag('event', 'game_start', {
-            grid_size: `${currentSize}x${currentSize}`
-          });
+          window.gtag('event', 'game_start', { grid_size: `${currentSize}x${currentSize}` });
         }
 
         function tick(now) {
@@ -1156,7 +2433,6 @@
         timerDisplayEl.textContent = '00.00';
       }
 
-      // Board Generator
       function buildBoard(size) {
         currentSize = size;
         maxNumber = size * size;
@@ -1164,23 +2440,18 @@
 
         resetTimer();
         targetNumEl.textContent = '1';
-        maxNumHintEl.textContent = maxNumber.toString();
         updateBestDisplay();
+        updateBottomHint();
 
-        // Update active size buttons
-        sizeSelectorEl.querySelectorAll('.size-btn').forEach(btn => {
+        sizeSelectorEl.querySelectorAll('.size-btn').forEach((btn) => {
           btn.classList.toggle('active', parseInt(btn.dataset.size, 10) === size);
         });
 
-        // Set grid columns
         gridEl.setAttribute('data-size', size.toString());
         gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
         gridEl.style.gridTemplateRows = `repeat(${size}, 1fr)`;
 
-        // Generate dispersed, non-deterministic numbers
         const numbers = generateSchulteNumbers(size);
-
-        // Populate cells
         const frag = document.createDocumentFragment();
         for (let i = 0; i < numbers.length; i++) {
           const num = numbers[i];
@@ -1190,77 +2461,69 @@
           cell.textContent = num.toString();
           frag.appendChild(cell);
         }
-
         gridEl.replaceChildren(frag);
       }
 
-      // Handle Cell Click / Touch
       function handleCellPress(targetEl) {
         const cell = targetEl.closest('.grid-cell');
         if (!cell) return;
 
-        // If game is already completed, tapping the board automatically starts a fresh round
         if (targetNumber > maxNumber) {
           restartGame();
           return;
         }
 
         const val = parseInt(cell.dataset.value, 10);
-
-        // Auto-start timer on tapping 1 if not yet started
         if (val === 1 && !isTimerRunning && targetNumber === 1) {
           startTimer();
         }
 
         if (val === targetNumber) {
-          // Correct click
           playSound('correct');
           cell.classList.remove('cell-wrong');
           cell.classList.add('cell-correct');
-
-          // Remove flash after animation
-          setTimeout(() => {
-            cell.classList.remove('cell-correct');
-          }, 320);
+          setTimeout(() => cell.classList.remove('cell-correct'), 320);
 
           if (targetNumber === maxNumber) {
-            // Finished!
             targetNumber = maxNumber + 1;
             targetNumEl.textContent = '🎉';
-            onGameFinished();
+            onSchulteFinished();
           } else {
             targetNumber++;
             targetNumEl.textContent = targetNumber.toString();
           }
         } else {
-          // Wrong click
           playSound('wrong');
           cell.classList.remove('cell-correct');
           cell.classList.add('cell-wrong');
-          setTimeout(() => {
-            cell.classList.remove('cell-wrong');
-          }, 280);
+          setTimeout(() => cell.classList.remove('cell-wrong'), 280);
         }
       }
 
-      // Fast pointerdown event delegation (zero 300ms mobile lag)
-      gridEl.addEventListener('pointerdown', (e) => {
-        // Prevent unwanted iOS selection gestures
-        e.preventDefault();
-        initAudio();
-        handleCellPress(e.target);
-      }, { passive: false });
+      function buildStatItem(label, value) {
+        const wrap = document.createElement('div');
+        wrap.className = 'modal-stat-item';
+        const l = document.createElement('span');
+        l.className = 'stat-label';
+        l.textContent = label;
+        const v = document.createElement('span');
+        v.className = 'stat-value';
+        v.textContent = value;
+        wrap.appendChild(l);
+        wrap.appendChild(v);
+        return wrap;
+      }
 
-      let finishActionLockUntil = 0;
-
-      // Game Finish Handler
-      function onGameFinished() {
+      function onSchulteFinished() {
         stopTimer();
         playSound('finish');
-        finishActionLockUntil = Date.now() + 450; // Guard against trailing click/touch on the last cell
+        finishModalMode = 'schulte';
+        finishActionLockUntil = Date.now() + 450;
 
         const finalMs = elapsedTime;
-        const finalFormatted = formatTime(finalMs) + ' с';
+        const unit = t('secUnit');
+        const finalFormatted = `${formatTime(finalMs)} ${unit}`;
+        finishTitleEl.textContent = t('finishTitle');
         finishTimeEl.textContent = finalFormatted;
 
         const prevBest = getBestTime(currentSize);
@@ -1271,15 +2534,15 @@
           isRecord = true;
           setBestTime(currentSize, finalMs);
           if (prevBest !== null) {
-            const diff = ((prevBest - finalMs) / 1000).toFixed(2);
-            diffText = `🏆 Новий рекорд! (-${diff} с)`;
+            const diff = `${((prevBest - finalMs) / 1000).toFixed(2)} ${unit}`;
+            diffText = t('newRecordDiff')(diff);
           } else {
-            diffText = '🏆 Перший рекорд встановлено!';
+            diffText = t('firstRecord');
           }
           finishDiffEl.className = 'modal-diff record';
         } else {
-          const diff = ((finalMs - prevBest) / 1000).toFixed(2);
-          diffText = `+${diff} с від рекорду (${formatTime(prevBest)} с)`;
+          const diff = `${((finalMs - prevBest) / 1000).toFixed(2)} ${unit}`;
+          diffText = t('diffFromRecord')(diff, `${formatTime(prevBest)} ${unit}`);
           finishDiffEl.className = 'modal-diff normal';
         }
 
@@ -1287,17 +2550,17 @@
         updateBestDisplay();
 
         const avgMs = finalMs / maxNumber;
-        const avgFormatted = (avgMs / 1000).toFixed(2) + ' с';
-        finishAvgClickEl.textContent = avgFormatted + '/клік';
+        const avgFormatted = `${(avgMs / 1000).toFixed(2)} ${unit}`;
+        finishStatsEl.replaceChildren(buildStatItem(t('avgReactionLabel'), avgFormatted + t('perClick')));
+        finishLastFiveWrapEl.classList.add('is-hidden');
 
-        // Save to journal
         saveJournalEntry({
           date: Date.now(),
           size: `${currentSize}×${currentSize}`,
           timeMs: finalMs,
-          timeStr: finalFormatted,
+          timeStr: `${formatTime(finalMs)} с`,
           avgMs: avgMs,
-          avgStr: avgFormatted,
+          avgStr: `${(avgMs / 1000).toFixed(2)} с`,
           isRecord: isRecord
         });
 
@@ -1310,11 +2573,9 @@
           });
         }
 
-        // Show finish overlay
         finishOverlay.classList.add('visible');
       }
 
-      // Close finish overlay & restart
       function restartGame(force = false) {
         if (!force && finishOverlay.classList.contains('visible') && Date.now() < finishActionLockUntil) {
           return;
@@ -1325,20 +2586,380 @@
         buildBoard(currentSize);
       }
 
-      // Render Journal Table
+      // ================= COLOR TEST ENGINE =================
+      function stopColorCountdown() {
+        if (colorCountdownRaf) {
+          cancelAnimationFrame(colorCountdownRaf);
+          colorCountdownRaf = null;
+        }
+      }
+
+      function updateColorBestDisplay() {
+        const best = getColorBest(colorFormat, colorPace, colorSpeedSec, colorStroop);
+        colorBestScoreTextEl.textContent = best !== null ? `${Math.round(best)} ${t('msUnit')}` : '--';
+      }
+
+      function updateColorProgressUI() {
+        if (!colorActive) {
+          colorProgressBadgeEl.textContent = colorFormat === '25' ? '0 / 25' : '∞';
+          return;
+        }
+        const stepNum = colorTotalShown + 1;
+        const base = colorFormat === '25' ? `${Math.min(stepNum, 25)} / 25` : `#${stepNum}`;
+        if (colorPace === 'timed' || colorMisses > 0) {
+          colorProgressBadgeEl.textContent = `${base} · ✓${colorHits} ✗${colorMisses}`;
+        } else {
+          colorProgressBadgeEl.textContent = base;
+        }
+      }
+
+      function renderColorSwatches(palette) {
+        const frag = document.createDocumentFragment();
+        palette.forEach((col) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'color-swatch';
+          if (col.lum > 0.72) btn.classList.add('swatch-light-surface');
+          else if (col.lum < 0.08) btn.classList.add('swatch-dark-surface');
+          btn.style.backgroundColor = col.hex;
+          btn.dataset.colorId = col.id;
+          btn.setAttribute('aria-label', col[currentLang] || col.uk);
+          frag.appendChild(btn);
+        });
+        colorGridEl.replaceChildren(frag);
+      }
+
+      function applyCurrentStimulusDisplay() {
+        if (!colorActive || !colorCurrentTarget) return;
+        colorStimulusWordEl.textContent = colorCurrentTarget[currentLang] || colorCurrentTarget.uk;
+        if (colorStroop) {
+          const bgHex = isDarkTheme() ? '#131B2E' : '#FFFFFF';
+          if (!colorCurrentStroop || colorCurrentStroop.id === colorCurrentTarget.id || wcagContrastRatio(colorCurrentStroop.hex, bgHex) < 3.2) {
+            colorCurrentStroop = pickStroopInk(colorCurrentIndex, isDarkTheme());
+          }
+          colorStimulusWordEl.style.color = colorCurrentStroop ? colorCurrentStroop.hex : '';
+        } else {
+          colorCurrentStroop = null;
+          colorStimulusWordEl.style.color = '';
+        }
+      }
+
+      function flashStimulusCard(cls, durationMs) {
+        if (colorCardFlashTimer) clearTimeout(colorCardFlashTimer);
+        stimulusCardEl.classList.remove('card-hit', 'card-timeout');
+        void stimulusCardEl.offsetWidth;
+        stimulusCardEl.classList.add(cls);
+        colorCardFlashTimer = setTimeout(() => {
+          stimulusCardEl.classList.remove(cls);
+          colorCardFlashTimer = null;
+        }, durationMs);
+      }
+
+      function resetColorRound() {
+        stopColorCountdown();
+        if (colorCardFlashTimer) {
+          clearTimeout(colorCardFlashTimer);
+          colorCardFlashTimer = null;
+        }
+        colorActive = false;
+        colorCurrentTarget = null;
+        colorCurrentStroop = null;
+        colorCurrentIndex = -1;
+        colorQueue = [];
+        colorReactions = [];
+        colorHits = 0;
+        colorMisses = 0;
+        colorTotalShown = 0;
+
+        stimulusCardEl.classList.remove('card-hit', 'card-timeout');
+        colorStartPromptEl.classList.remove('is-hidden');
+        colorStimulusWordEl.classList.add('is-hidden');
+        colorStimulusWordEl.textContent = '';
+        colorStimulusWordEl.style.color = '';
+        colorFinishBtn.classList.add('is-hidden');
+        colorLiveRtBadgeEl.classList.add('is-hidden');
+        countdownTrackEl.classList.remove('visible');
+        countdownFillEl.style.transform = 'scaleX(1)';
+        countdownFillEl.classList.remove('warn', 'danger');
+
+        colorGridEl.classList.add('is-idle');
+        renderColorSwatches([
+          COLOR_DICT[0], COLOR_DICT[1], COLOR_DICT[2],
+          COLOR_DICT[3], COLOR_DICT[5], COLOR_DICT[6]
+        ]);
+        updateColorProgressUI();
+        updateColorBestDisplay();
+      }
+
+      function startColorCountdown() {
+        stopColorCountdown();
+        if (colorPace !== 'timed' || !colorActive) {
+          countdownTrackEl.classList.remove('visible');
+          return;
+        }
+        const durationMs = Math.round(colorSpeedSec * 1000);
+        countdownTrackEl.classList.add('visible');
+        countdownFillEl.classList.remove('warn', 'danger');
+        countdownFillEl.style.transform = 'scaleX(1)';
+
+        function tick(now) {
+          if (!colorActive) return;
+          const elapsed = now - colorWordStart;
+          const ratio = Math.max(0, 1 - elapsed / durationMs);
+          countdownFillEl.style.transform = `scaleX(${ratio})`;
+          countdownFillEl.classList.toggle('danger', ratio <= 0.25);
+          countdownFillEl.classList.toggle('warn', ratio > 0.25 && ratio <= 0.48);
+
+          if (elapsed >= durationMs) {
+            onColorTimeout();
+            return;
+          }
+          colorCountdownRaf = requestAnimationFrame(tick);
+        }
+
+        colorCountdownRaf = requestAnimationFrame(tick);
+      }
+
+      function advanceColorStep() {
+        stopColorCountdown();
+        if (!colorActive) return;
+
+        if (colorFormat === '25' && colorTotalShown >= 25) {
+          finishColorRound(false);
+          return;
+        }
+
+        if (colorQueue.length === 0) {
+          colorQueue = buildColorBag(colorLastIndex);
+        }
+
+        const nextIdx = colorQueue.shift();
+        colorLastIndex = nextIdx;
+        colorCurrentIndex = nextIdx;
+        colorCurrentTarget = COLOR_DICT[nextIdx];
+        colorCurrentStroop = colorStroop ? pickStroopInk(nextIdx, isDarkTheme()) : null;
+
+        const palette = selectColorPalette(nextIdx);
+        renderColorSwatches(palette);
+        applyCurrentStimulusDisplay();
+        updateColorProgressUI();
+
+        colorWordStart = performance.now();
+        if (colorPace === 'timed') {
+          startColorCountdown();
+        }
+      }
+
+      function startColorRound() {
+        finishOverlay.classList.remove('visible');
+        journalOverlay.classList.remove('visible');
+        pwaSheet.classList.remove('visible');
+
+        stopColorCountdown();
+        colorActive = true;
+        colorReactions = [];
+        colorHits = 0;
+        colorMisses = 0;
+        colorTotalShown = 0;
+        colorQueue = buildColorBag(colorLastIndex);
+
+        colorStartPromptEl.classList.add('is-hidden');
+        colorStimulusWordEl.classList.remove('is-hidden');
+        colorGridEl.classList.remove('is-idle');
+        colorLiveRtBadgeEl.classList.add('is-hidden');
+        colorFinishBtn.classList.toggle('is-hidden', colorFormat !== 'endless');
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'color_game_start', {
+            format: colorFormat,
+            pace: colorPace,
+            speed_sec: colorSpeedSec,
+            stroop: colorStroop,
+            lang: currentLang
+          });
+        }
+
+        advanceColorStep();
+      }
+
+      function onColorTimeout() {
+        if (!colorActive) return;
+        stopColorCountdown();
+        colorMisses++;
+        colorTotalShown++;
+        playSound('timeout');
+        flashStimulusCard('card-timeout', 260);
+        advanceColorStep();
+      }
+
+      function handleColorSwatchPress(targetEl) {
+        if (!colorActive || !colorCurrentTarget) return;
+        const swatch = targetEl.closest('.color-swatch');
+        if (!swatch) return;
+
+        if (swatch.dataset.colorId === colorCurrentTarget.id) {
+          const rt = Math.max(1, Math.round(performance.now() - colorWordStart));
+          stopColorCountdown();
+          playSound('correct');
+          colorReactions.push(rt);
+          colorHits++;
+          colorTotalShown++;
+
+          colorLiveRtBadgeEl.textContent = `${rt} ${t('msUnit')}`;
+          colorLiveRtBadgeEl.classList.remove('is-hidden');
+          flashStimulusCard('card-hit', 180);
+          advanceColorStep();
+        } else {
+          playSound('wrong');
+          swatch.classList.remove('swatch-wrong');
+          void swatch.offsetWidth;
+          swatch.classList.add('swatch-wrong');
+          setTimeout(() => swatch.classList.remove('swatch-wrong'), 280);
+        }
+      }
+
+      function finishColorRound(manual = false) {
+        stopColorCountdown();
+        const hadHits = colorHits > 0;
+        const shown = colorTotalShown;
+        const hits = colorHits;
+        const misses = colorMisses;
+        const reactions = colorReactions.slice();
+
+        if (manual && !hadHits) {
+          resetColorRound();
+          return;
+        }
+
+        colorActive = false;
+        playSound('finish');
+        finishModalMode = 'color';
+        finishActionLockUntil = Date.now() + 450;
+
+        const bestMs = hadHits ? Math.min(...reactions) : null;
+        const avgMs = hadHits ? Math.round(reactions.reduce((a, b) => a + b, 0) / reactions.length) : null;
+        const lastFiveMs = reactions.slice(-5);
+        const msUnit = t('msUnit');
+
+        let isRecord = false;
+        let diffText = '';
+        if (avgMs !== null) {
+          const prevBest = getColorBest(colorFormat, colorPace, colorSpeedSec, colorStroop);
+          if (prevBest === null || avgMs < prevBest) {
+            isRecord = true;
+            setColorBest(colorFormat, colorPace, colorSpeedSec, colorStroop, avgMs);
+            if (prevBest !== null) {
+              diffText = t('newRecordDiff')(`${Math.round(prevBest - avgMs)} ${msUnit}`);
+            } else {
+              diffText = t('firstRecord');
+            }
+            finishDiffEl.className = 'modal-diff record';
+          } else {
+            diffText = t('diffFromRecord')(`${Math.round(avgMs - prevBest)} ${msUnit}`, `${Math.round(prevBest)} ${msUnit}`);
+            finishDiffEl.className = 'modal-diff normal';
+          }
+        } else {
+          diffText = t('allMissedMsg');
+          finishDiffEl.className = 'modal-diff normal';
+        }
+
+        finishTitleEl.textContent = hadHits ? t('finishTitle') : t('finishTimeoutTitle');
+        finishTimeEl.textContent = avgMs !== null ? `${avgMs} ${msUnit}` : `${hits} / ${shown}`;
+        finishDiffEl.textContent = diffText;
+
+        const statItems = [];
+        statItems.push(buildStatItem(t('bestReactionLabel'), bestMs !== null ? `${bestMs} ${msUnit}` : '--'));
+        statItems.push(buildStatItem(t('avgShort'), avgMs !== null ? `${avgMs} ${msUnit}` : '--'));
+        if (colorPace === 'timed' || misses > 0) {
+          statItems.push(buildStatItem(t('accuracyLabel'), `${hits} / ${shown}`));
+        } else if (colorFormat === 'endless') {
+          statItems.push(buildStatItem(t('hitsLabel'), String(hits)));
+        }
+        finishStatsEl.replaceChildren(...statItems);
+
+        if (lastFiveMs.length > 0) {
+          finishLastFiveWrapEl.classList.remove('is-hidden');
+          finishLastFiveLabelEl.textContent = t('lastFiveLabel');
+          appendReactionBadgesAndSparkline(finishLastFiveBadgesEl, lastFiveMs, true);
+        } else {
+          finishLastFiveWrapEl.classList.add('is-hidden');
+        }
+
+        if (hadHits) {
+          saveColorJournalEntry({
+            date: Date.now(),
+            format: colorFormat,
+            pace: colorPace,
+            speedSec: Number(colorSpeedSec.toFixed(1)),
+            stroop: colorStroop,
+            totalShown: shown,
+            hits: hits,
+            misses: misses,
+            bestMs: bestMs,
+            avgMs: avgMs,
+            lastFiveMs: lastFiveMs,
+            isRecord: isRecord
+          });
+        }
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'color_game_complete', {
+            format: colorFormat,
+            pace: colorPace,
+            speed_sec: Number(colorSpeedSec.toFixed(1)),
+            stroop: colorStroop,
+            total_shown: shown,
+            hits: hits,
+            misses: misses,
+            avg_ms: avgMs,
+            best_ms: bestMs,
+            is_record: isRecord,
+            lang: currentLang
+          });
+        }
+
+        resetColorRound();
+        finishOverlay.classList.add('visible');
+      }
+
+      // ================= TWO-TAB JOURNAL RENDERER =================
+      function setJournalTab(tab) {
+        activeJournalTab = tab === 'color' ? 'color' : 'schulte';
+        journalTabSchulteBtn.classList.toggle('active', activeJournalTab === 'schulte');
+        journalTabSchulteBtn.setAttribute('aria-selected', String(activeJournalTab === 'schulte'));
+        journalTabColorBtn.classList.toggle('active', activeJournalTab === 'color');
+        journalTabColorBtn.setAttribute('aria-selected', String(activeJournalTab === 'color'));
+        renderJournal();
+      }
+
       function renderJournal() {
+        if (activeJournalTab === 'schulte') {
+          schulteJournalTableEl.classList.remove('is-hidden');
+          colorJournalListEl.classList.add('is-hidden');
+          renderSchulteJournal();
+        } else {
+          schulteJournalTableEl.classList.add('is-hidden');
+          colorJournalListEl.classList.remove('is-hidden');
+          renderColorJournal();
+        }
+      }
+
+      function renderSchulteJournal() {
         const list = getJournal();
         journalTableBody.replaceChildren();
 
         if (list.length === 0) {
+          journalEmptyState.textContent = t('emptySchulte');
+          journalEmptyState.style.whiteSpace = 'pre-line';
           journalEmptyState.style.display = 'block';
           return;
         }
 
         journalEmptyState.style.display = 'none';
+        const secUnit = t('secUnit');
         const frag = document.createDocumentFragment();
 
-        list.forEach(item => {
+        list.forEach((item) => {
           const tr = document.createElement('tr');
 
           const tdDate = document.createElement('td');
@@ -1347,19 +2968,24 @@
           const tdSize = document.createElement('td');
           const spanSize = document.createElement('span');
           spanSize.className = 'tag-size';
-          spanSize.textContent = item.size;
+          spanSize.textContent = item.size || '5×5';
           tdSize.appendChild(spanSize);
 
           const tdTime = document.createElement('td');
-          tdTime.textContent = item.timeStr;
+          const displayTime = item.timeMs ? `${formatTime(item.timeMs)} ${secUnit}` : (item.timeStr || '--');
           if (item.isRecord) {
-            tdTime.innerHTML = `<strong>${item.timeStr}</strong> 🏆`;
+            const strong = document.createElement('strong');
+            strong.textContent = displayTime;
+            tdTime.appendChild(strong);
+            tdTime.appendChild(document.createTextNode(' 🏆'));
+          } else {
+            tdTime.textContent = displayTime;
           }
 
-          // Calculate average reaction time per click
           const sizeNum = item.size ? parseInt(item.size.split('×')[0], 10) : 5;
-          const cellCount = sizeNum * sizeNum;
-          const avgText = item.avgStr || (item.timeMs ? ((item.timeMs / cellCount) / 1000).toFixed(2) + ' с' : '--');
+          const cellCount = (sizeNum || 5) * (sizeNum || 5);
+          const avgMs = typeof item.avgMs === 'number' ? item.avgMs : (item.timeMs ? item.timeMs / cellCount : null);
+          const avgText = avgMs !== null ? `${(avgMs / 1000).toFixed(2)} ${secUnit}` : (item.avgStr || '--');
 
           const tdAvg = document.createElement('td');
           tdAvg.textContent = avgText;
@@ -1376,7 +3002,240 @@
         journalTableBody.appendChild(frag);
       }
 
-      // Theme toggle (Default Light)
+      function renderColorJournal() {
+        const list = getColorJournal();
+        colorJournalListEl.replaceChildren();
+
+        if (list.length === 0) {
+          journalEmptyState.textContent = t('emptyColor');
+          journalEmptyState.style.whiteSpace = 'pre-line';
+          journalEmptyState.style.display = 'block';
+          return;
+        }
+
+        journalEmptyState.style.display = 'none';
+        const msUnit = t('msUnit');
+        const secUnit = t('secUnit');
+        const frag = document.createDocumentFragment();
+
+        list.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'color-journal-row';
+
+          // Line 1: Date + Mode badges + Record trophy
+          const top = document.createElement('div');
+          top.className = 'cj-top';
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'cj-date';
+          dateSpan.textContent = formatDate(item.date);
+
+          const tags = document.createElement('div');
+          tags.className = 'cj-tags';
+
+          const fmtTag = document.createElement('span');
+          fmtTag.className = 'tag-size';
+          fmtTag.textContent = item.format === 'endless' ? `∞ (${item.hits})` : '25';
+          tags.appendChild(fmtTag);
+
+          const paceTag = document.createElement('span');
+          paceTag.className = 'tag-size';
+          paceTag.textContent = item.pace === 'timed'
+            ? `${Number(item.speedSec || 2).toFixed(1)}${secUnit}`
+            : t('tagFree');
+          tags.appendChild(paceTag);
+
+          if (item.stroop) {
+            const stroopTag = document.createElement('span');
+            stroopTag.className = 'tag-size tag-accent';
+            stroopTag.textContent = t('tagStroop');
+            tags.appendChild(stroopTag);
+          }
+
+          if (item.pace === 'timed' && item.totalShown > 0) {
+            const accTag = document.createElement('span');
+            accTag.className = 'tag-size tag-acc';
+            accTag.textContent = `${item.hits}/${item.totalShown}`;
+            tags.appendChild(accTag);
+          }
+
+          if (item.isRecord) {
+            const trophy = document.createElement('span');
+            trophy.textContent = '🏆';
+            trophy.setAttribute('aria-label', 'Record');
+            tags.appendChild(trophy);
+          }
+
+          top.appendChild(dateSpan);
+          top.appendChild(tags);
+
+          // Line 2: Best/Avg metrics + Last 5 consecutive reactions + inline SVG sparkline
+          const bottom = document.createElement('div');
+          bottom.className = 'cj-bottom';
+
+          const metrics = document.createElement('div');
+          metrics.className = 'cj-metrics';
+
+          const avgWrap = document.createElement('span');
+          avgWrap.className = 'cj-metric';
+          avgWrap.textContent = `${t('avgShort')} `;
+          const avgStrong = document.createElement('strong');
+          avgStrong.textContent = item.avgMs != null ? `${Math.round(item.avgMs)} ${msUnit}` : '--';
+          avgWrap.appendChild(avgStrong);
+
+          const bestWrap = document.createElement('span');
+          bestWrap.className = 'cj-metric';
+          bestWrap.textContent = `${t('bestShort')} `;
+          const bestStrong = document.createElement('strong');
+          bestStrong.textContent = item.bestMs != null ? `${Math.round(item.bestMs)} ${msUnit}` : '--';
+          bestWrap.appendChild(bestStrong);
+
+          metrics.appendChild(avgWrap);
+          metrics.appendChild(bestWrap);
+
+          const sparkGroup = document.createElement('div');
+          sparkGroup.className = 'cj-spark-group';
+          if (Array.isArray(item.lastFiveMs) && item.lastFiveMs.length > 0) {
+            appendReactionBadgesAndSparkline(sparkGroup, item.lastFiveMs, false);
+          }
+
+          bottom.appendChild(metrics);
+          bottom.appendChild(sparkGroup);
+
+          row.appendChild(top);
+          row.appendChild(bottom);
+          frag.appendChild(row);
+        });
+
+        colorJournalListEl.appendChild(frag);
+      }
+
+      // ================= UI SYNC: TABS, LANG, THEME, SOUND =================
+      function updateBottomHint() {
+        if (activeTab === 'schulte') {
+          bottomHintTextEl.textContent = t('schulteHint')(maxNumber);
+        } else {
+          bottomHintTextEl.textContent = t('colorHint');
+        }
+      }
+
+      function updateSpeedDisplay() {
+        speedValueTextEl.textContent = `${colorSpeedSec.toFixed(1)} ${t('secUnit')}`;
+        speedControlWrapEl.classList.toggle('is-muted', colorPace !== 'timed');
+      }
+
+      function applyLanguage(lang) {
+        currentLang = LANG_ORDER.includes(lang) ? lang : 'uk';
+        localStorage.setItem('shulte_lang', currentLang);
+        document.documentElement.setAttribute('lang', currentLang);
+        document.title = t('pageTitle');
+
+        // Global nav
+        tabSchulteBtn.textContent = t('tabSchulte');
+        tabColorBtn.textContent = t('tabColor');
+        langBtn.textContent = LANG_LABELS[currentLang];
+        langBtn.title = t('langTitle');
+        langBtn.setAttribute('aria-label', t('langTitle'));
+        soundBtn.title = t('soundTitle');
+        soundBtn.setAttribute('aria-label', t('soundTitle'));
+        themeBtn.title = t('themeTitle');
+        themeBtn.setAttribute('aria-label', t('themeTitle'));
+        journalBtn.title = t('journalTitle');
+        journalBtn.setAttribute('aria-label', t('journalTitle'));
+
+        // Schulte UI
+        targetBadgeEl.title = t('targetBadgeTitle');
+        findLabelEl.textContent = t('findLabel');
+        schulteBestLabelEl.textContent = t('bestLabel');
+        restartBtn.title = t('restartTitle');
+        restartBtn.setAttribute('aria-label', t('restartTitle'));
+        sizeSelectorEl.setAttribute('aria-label', t('sizeGroupLabel'));
+
+        // Color Test UI
+        colorFormatSelectorEl.setAttribute('aria-label', t('formatGroupLabel'));
+        colorPaceSelectorEl.setAttribute('aria-label', t('paceGroupLabel'));
+        colorGridEl.setAttribute('aria-label', t('paletteGroupLabel'));
+        speedSliderEl.setAttribute('aria-label', t('speedSliderLabel'));
+        paceSelfBtn.textContent = t('paceSelf');
+        paceTimedBtn.textContent = t('paceTimed');
+        stroopLabelEl.textContent = t('stroopLabel');
+        speedLabelEl.textContent = t('speedLabel');
+        colorBestLabelEl.textContent = t('bestLabel');
+        colorStartBtn.textContent = t('startBtn');
+        colorStartHintEl.textContent = t('startHint');
+        colorFinishBtn.textContent = t('finishBtn');
+
+        // Footer & Finish & Journal & PWA
+        pwaHelpBtn.textContent = t('pwaBtn');
+        playAgainTextEl.textContent = t('playAgain');
+        viewJournalFromFinishBtn.textContent = t('journalBtnLabel');
+        finishLastFiveLabelEl.textContent = t('lastFiveLabel');
+
+        journalModalTitleEl.textContent = t('journalModalTitle');
+        closeJournalBtn.setAttribute('aria-label', t('closeLabel'));
+        journalTabSchulteBtn.textContent = t('tabSchulte');
+        journalTabColorBtn.textContent = t('tabColor');
+        jColDateEl.textContent = t('jColDate');
+        jColTypeEl.textContent = t('jColType');
+        jColTimeEl.textContent = t('jColTime');
+        jColAvgEl.textContent = t('jColAvg');
+        clearJournalBtn.textContent = t('clearBtn');
+        doneJournalBtn.textContent = t('doneBtn');
+
+        pwaTitleEl.textContent = t('pwaTitle');
+        pwaStep1El.textContent = t('pwaStep1');
+        pwaStep2El.textContent = t('pwaStep2');
+        pwaStep3El.textContent = t('pwaStep3');
+        closePwaSheetBtn.textContent = t('pwaClose');
+
+        updateBestDisplay();
+        updateColorBestDisplay();
+        updateSpeedDisplay();
+        updateBottomHint();
+
+        // Update active stimulus word & swatch aria-labels immediately if running
+        if (colorActive && colorCurrentTarget) {
+          applyCurrentStimulusDisplay();
+        }
+        colorGridEl.querySelectorAll('.color-swatch').forEach((btn) => {
+          const found = COLOR_DICT.find((c) => c.id === btn.dataset.colorId);
+          if (found) btn.setAttribute('aria-label', found[currentLang] || found.uk);
+        });
+
+        if (journalOverlay.classList.contains('visible')) {
+          renderJournal();
+        }
+      }
+
+      function switchTab(tab) {
+        const nextTab = tab === 'color' ? 'color' : 'schulte';
+        if (nextTab === activeTab) return;
+
+        // Cleanly stop/reset active timers so zero background timers leak
+        if (activeTab === 'schulte' && isTimerRunning) {
+          buildBoard(currentSize);
+        }
+        if (activeTab === 'color' && colorActive) {
+          resetColorRound();
+        }
+
+        activeTab = nextTab;
+        const isSchulte = activeTab === 'schulte';
+
+        tabSchulteBtn.classList.toggle('active', isSchulte);
+        tabSchulteBtn.setAttribute('aria-selected', String(isSchulte));
+        tabColorBtn.classList.toggle('active', !isSchulte);
+        tabColorBtn.setAttribute('aria-selected', String(!isSchulte));
+
+        schulteHeaderEl.classList.toggle('is-hidden', !isSchulte);
+        schulteMainEl.classList.toggle('is-hidden', !isSchulte);
+        colorHeaderEl.classList.toggle('is-hidden', isSchulte);
+        colorMainEl.classList.toggle('is-hidden', isSchulte);
+
+        updateBottomHint();
+        if (!isSchulte) updateColorBestDisplay();
+      }
+
       function applyTheme(isDark) {
         if (isDark) {
           document.documentElement.setAttribute('data-theme', 'dark');
@@ -1390,13 +3249,16 @@
           themeColorMeta.setAttribute('content', '#ffffff');
         }
         localStorage.setItem('shulte_theme', isDark ? 'dark' : 'light');
+
+        // Re-verify Stroop ink contrast against the new theme background immediately
+        if (colorActive && colorStroop) {
+          applyCurrentStimulusDisplay();
+        }
       }
 
-      // Sound toggle (Default Muted)
-      function toggleSound() {
-        soundEnabled = !soundEnabled;
+      function applySoundState(enabled) {
+        soundEnabled = Boolean(enabled);
         if (soundEnabled) {
-          initAudio();
           soundOnIcon.style.display = 'block';
           soundMutedIcon.style.display = 'none';
         } else {
@@ -1406,117 +3268,220 @@
         localStorage.setItem('shulte_sound', soundEnabled ? '1' : '0');
       }
 
-      // Event Listeners
+      // ================= EVENT LISTENERS =================
+      modeTabsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.mode-tab-btn');
+        if (!btn) return;
+        switchTab(btn.dataset.tab);
+      });
+
+      langBtn.addEventListener('click', () => {
+        const nextIdx = (LANG_ORDER.indexOf(currentLang) + 1) % LANG_ORDER.length;
+        applyLanguage(LANG_ORDER[nextIdx]);
+      });
+
+      soundBtn.addEventListener('click', () => {
+        const next = !soundEnabled;
+        if (next) initAudio();
+        applySoundState(next);
+      });
+
+      themeBtn.addEventListener('click', () => {
+        applyTheme(!isDarkTheme());
+      });
+
+      journalBtn.addEventListener('click', () => {
+        setJournalTab(activeTab);
+        journalOverlay.classList.add('visible');
+      });
+
+      // Schulte listeners
+      gridEl.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        initAudio();
+        handleCellPress(e.target);
+      }, { passive: false });
+
       sizeSelectorEl.addEventListener('click', (e) => {
         const btn = e.target.closest('.size-btn');
         if (!btn) return;
         const newSize = parseInt(btn.dataset.size, 10);
-        if (newSize !== currentSize) {
-          buildBoard(newSize);
-        }
+        if (newSize !== currentSize) buildBoard(newSize);
       });
 
       restartBtn.addEventListener('click', () => restartGame(true));
-      playAgainBtn.addEventListener('click', () => restartGame(true));
 
-      soundBtn.addEventListener('click', toggleSound);
+      // Color Test listeners
+      colorGridEl.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        initAudio();
+        handleColorSwatchPress(e.target);
+      }, { passive: false });
 
-      themeBtn.addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        applyTheme(!isDark);
+      colorStartBtn.addEventListener('click', () => {
+        initAudio();
+        startColorRound();
       });
 
-      journalBtn.addEventListener('click', () => {
-        renderJournal();
-        journalOverlay.classList.add('visible');
+      colorFinishBtn.addEventListener('click', () => {
+        finishColorRound(true);
       });
+
+      colorFormatSelectorEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        const nextFmt = btn.dataset.format;
+        if (nextFmt === colorFormat) return;
+        colorFormat = nextFmt;
+        colorFormatSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.format === colorFormat);
+        });
+        resetColorRound();
+      });
+
+      colorPaceSelectorEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        const nextPace = btn.dataset.pace;
+        if (nextPace === colorPace) return;
+        colorPace = nextPace;
+        colorPaceSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.pace === colorPace);
+        });
+        updateSpeedDisplay();
+        resetColorRound();
+      });
+
+      speedSliderEl.addEventListener('input', () => {
+        colorSpeedSec = Math.min(5.0, Math.max(0.5, parseFloat(speedSliderEl.value) || 2.0));
+        updateSpeedDisplay();
+        if (colorActive) {
+          resetColorRound();
+        } else {
+          updateColorBestDisplay();
+        }
+      });
+
+      stroopToggleBtn.addEventListener('click', () => {
+        colorStroop = !colorStroop;
+        stroopToggleBtn.classList.toggle('active', colorStroop);
+        stroopToggleBtn.setAttribute('aria-pressed', String(colorStroop));
+        resetColorRound();
+      });
+
+      // Finish Modal listeners
+      function handlePlayAgain() {
+        if (Date.now() < finishActionLockUntil) return;
+        if (finishModalMode === 'color') {
+          startColorRound();
+        } else {
+          restartGame(true);
+        }
+      }
+
+      playAgainBtn.addEventListener('click', handlePlayAgain);
 
       viewJournalFromFinishBtn.addEventListener('click', () => {
-        restartGame(true);
-        renderJournal();
+        finishOverlay.classList.remove('visible');
+        if (finishModalMode === 'schulte' && targetNumber > maxNumber) {
+          buildBoard(currentSize);
+        }
+        setJournalTab(finishModalMode);
         journalOverlay.classList.add('visible');
       });
 
-      closeJournalBtn.addEventListener('click', () => {
-        journalOverlay.classList.remove('visible');
-        if (targetNumber > maxNumber) restartGame(true);
+      finishOverlay.addEventListener('click', (e) => {
+        if (e.target === finishOverlay) {
+          if (Date.now() < finishActionLockUntil) return;
+          finishOverlay.classList.remove('visible');
+          if (finishModalMode === 'schulte') {
+            buildBoard(currentSize);
+          }
+        }
       });
-      doneJournalBtn.addEventListener('click', () => {
+
+      // Journal Modal listeners
+      journalTabsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.journal-tab-btn');
+        if (!btn) return;
+        setJournalTab(btn.dataset.jtab);
+      });
+
+      function closeJournalModal() {
         journalOverlay.classList.remove('visible');
-        if (targetNumber > maxNumber) restartGame(true);
+        if (activeTab === 'schulte' && targetNumber > maxNumber) {
+          buildBoard(currentSize);
+        }
+      }
+
+      closeJournalBtn.addEventListener('click', closeJournalModal);
+      doneJournalBtn.addEventListener('click', closeJournalModal);
+      journalOverlay.addEventListener('click', (e) => {
+        if (e.target === journalOverlay) closeJournalModal();
       });
 
       clearJournalBtn.addEventListener('click', () => {
-        if (confirm('Очистити історію тренувань?')) {
-          localStorage.removeItem('shulte_journal_v1');
+        const msg = activeJournalTab === 'schulte' ? t('confirmClearSchulte') : t('confirmClearColor');
+        if (confirm(msg)) {
+          if (activeJournalTab === 'schulte') {
+            localStorage.removeItem('shulte_journal_v1');
+          } else {
+            localStorage.removeItem('color_journal_v1');
+          }
           renderJournal();
         }
       });
 
-      pwaHelpBtn.addEventListener('click', () => {
-        pwaSheet.classList.add('visible');
-      });
+      // PWA Sheet listeners
+      pwaHelpBtn.addEventListener('click', () => pwaSheet.classList.add('visible'));
+      closePwaSheetBtn.addEventListener('click', () => pwaSheet.classList.remove('visible'));
 
-      closePwaSheetBtn.addEventListener('click', () => {
-        pwaSheet.classList.remove('visible');
-      });
-
-      // Keyboard Controls (Space / Enter to restart)
+      // Keyboard Controls
       window.addEventListener('keydown', (e) => {
+        const isSliderFocused = document.activeElement === speedSliderEl;
         if (e.code === 'Space' || e.code === 'Enter') {
           if (finishOverlay.classList.contains('visible')) {
             if (Date.now() < finishActionLockUntil) return;
             e.preventDefault();
-            restartGame(true);
-          } else if (e.code === 'Space' && !journalOverlay.classList.contains('visible')) {
-            // Space to restart current game
-            e.preventDefault();
-            restartGame(true);
+            handlePlayAgain();
+          } else if (!journalOverlay.classList.contains('visible') && !pwaSheet.classList.contains('visible')) {
+            if (activeTab === 'color' && !colorActive && !isSliderFocused) {
+              e.preventDefault();
+              initAudio();
+              startColorRound();
+            } else if (activeTab === 'schulte' && e.code === 'Space') {
+              e.preventDefault();
+              restartGame(true);
+            }
           }
         } else if (e.code === 'Escape') {
           journalOverlay.classList.remove('visible');
           pwaSheet.classList.remove('visible');
           if (finishOverlay.classList.contains('visible')) {
-            restartGame(true);
+            finishOverlay.classList.remove('visible');
+            if (finishModalMode === 'schulte') buildBoard(currentSize);
           }
         }
       });
 
-      // Tap backdrop on finish overlay (after cooldown) also restarts and readies new round
-      finishOverlay.addEventListener('click', (e) => {
-        if (e.target === finishOverlay) {
-          if (Date.now() < finishActionLockUntil) return;
-          restartGame(true);
-        }
-      });
-
-      // Close journal overlay on backdrop tap
-      journalOverlay.addEventListener('click', (e) => {
-        if (e.target === journalOverlay) {
-          journalOverlay.classList.remove('visible');
-          if (targetNumber > maxNumber) restartGame(true);
-        }
-      });
-
-      // Init Theme from storage
+      // ================= INITIALIZATION =================
       const savedTheme = localStorage.getItem('shulte_theme');
       if (savedTheme === 'dark') {
         applyTheme(true);
       } else if (savedTheme === 'light') {
         applyTheme(false);
       } else {
-        // default light, or follow system if preferred
         const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         applyTheme(prefersDark);
       }
 
-      // Init Sound from storage
-      if (localStorage.getItem('shulte_sound') === '1') {
-        toggleSound();
-      }
+      applySoundState(localStorage.getItem('shulte_sound') === '1');
 
-      // Init First Board (5x5 default)
+      const savedLang = localStorage.getItem('shulte_lang');
+      applyLanguage(LANG_ORDER.includes(savedLang) ? savedLang : 'uk');
+
       buildBoard(5);
+      resetColorRound();
 
     })();
   </script>
