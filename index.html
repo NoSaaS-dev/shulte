@@ -1026,7 +1026,7 @@
 
     .journal-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       background: var(--border-subtle);
       padding: 3px;
       border-radius: 10px;
@@ -1041,9 +1041,10 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      padding: 7px 10px;
+      padding: 7px 6px;
       border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.16s ease;
     }
 
@@ -2298,9 +2299,18 @@
       </div>
 
       <div class="journal-tabs" id="journalTabs" role="tablist">
-        <button class="journal-tab-btn active" id="journalTabSchulte" data-jtab="schulte" role="tab" aria-selected="true" type="button">Таблиці Шульте</button>
-        <button class="journal-tab-btn" id="journalTabColor" data-jtab="color" role="tab" aria-selected="false" type="button">Тест кольорів</button>
-        <button class="journal-tab-btn" id="journalTabPacer" data-jtab="pacer" role="tab" aria-selected="false" type="button">Біжучий рядок</button>
+        <button class="journal-tab-btn active" id="journalTabSchulte" data-jtab="schulte" role="tab" aria-selected="true" type="button">
+          <span class="tab-label-full" id="journalTabSchulteFull">Таблиці Шульте</span>
+          <span class="tab-label-short" id="journalTabSchulteShort">Шульте</span>
+        </button>
+        <button class="journal-tab-btn" id="journalTabColor" data-jtab="color" role="tab" aria-selected="false" type="button">
+          <span class="tab-label-full" id="journalTabColorFull">Тест кольорів</span>
+          <span class="tab-label-short" id="journalTabColorShort">Кольори</span>
+        </button>
+        <button class="journal-tab-btn" id="journalTabPacer" data-jtab="pacer" role="tab" aria-selected="false" type="button">
+          <span class="tab-label-full" id="journalTabPacerFull">Біжучий рядок</span>
+          <span class="tab-label-short" id="journalTabPacerShort">Рядок</span>
+        </button>
       </div>
 
       <div class="journal-list-container">
@@ -2865,6 +2875,7 @@
       let pacerCountdownId = null;
       let pacerToastTimerId = null;
       let pacerFetchController = null;
+      let pacerFetchToken = 0;
       let pacerMeasureRaf = null;
       let pacerQuizItems = [];       // [{ word, isKeyword, selected }]
       let pacerLastResult = null;    // { score, tp, fp, total, wpm, isRecord, speedSec, hitSet, missSet }
@@ -3005,6 +3016,12 @@
       const journalTabSchulteBtn = document.getElementById('journalTabSchulte');
       const journalTabColorBtn = document.getElementById('journalTabColor');
       const journalTabPacerBtn = document.getElementById('journalTabPacer');
+      const journalTabSchulteFullEl = document.getElementById('journalTabSchulteFull');
+      const journalTabSchulteShortEl = document.getElementById('journalTabSchulteShort');
+      const journalTabColorFullEl = document.getElementById('journalTabColorFull');
+      const journalTabColorShortEl = document.getElementById('journalTabColorShort');
+      const journalTabPacerFullEl = document.getElementById('journalTabPacerFull');
+      const journalTabPacerShortEl = document.getElementById('journalTabPacerShort');
       const schulteJournalTableEl = document.getElementById('schulteJournalTable');
       const jColDateEl = document.getElementById('jColDate');
       const jColTypeEl = document.getElementById('jColType');
@@ -3831,7 +3848,7 @@
       }
 
       // ================= RUNNING LINE (PACER) ENGINE =================
-      const PACER_WORD_RE = /[A-Za-zА-Яа-яІіЇїЄєҐґЁё''`-]+/g;
+      const PACER_WORD_RE = /[A-Za-zА-Яа-яІіЇїЄєҐґЁё'\u2019\u02BC`-]+/g;
 
       function pacerTokenize(text) {
         return (text || '').match(PACER_WORD_RE) || [];
@@ -3948,7 +3965,7 @@
 
         for (let i = 0; i < tokens.length; i++) {
           const raw = tokens[i];
-          const clean = raw.replace(/^['`-]+|['`-]+$/g, '');
+          const clean = raw.replace(/^['\u2019\u02BC`-]+|['\u2019\u02BC`-]+$/g, '');
           const lower = clean.toLowerCase();
           if (clean.length < 6) continue;
           if (stops.has(lower) || seenLower.has(lower)) continue;
@@ -4062,13 +4079,19 @@
         };
       }
 
-      async function fetchWikiItem(lang) {
+      function cancelPendingPacerFetch() {
+        pacerFetchToken++;
         if (pacerFetchController) {
           pacerFetchController.abort();
+          pacerFetchController = null;
         }
-        pacerFetchController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        pacerStartBtn.disabled = false;
+        showPacerToast('', false, 0);
+      }
+
+      async function fetchWikiItem(lang, controller) {
         const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=10&prop=extracts&explaintext=1&exchars=1900&format=json&origin=*`;
-        const resp = await fetch(url, pacerFetchController ? { signal: pacerFetchController.signal } : undefined);
+        const resp = await fetch(url, controller ? { signal: controller.signal } : undefined);
         if (!resp.ok) throw new Error('Wiki HTTP ' + resp.status);
         const data = await resp.json();
         const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
@@ -4281,26 +4304,40 @@
       }
 
       async function loadNextPacerText() {
+        cancelPendingPacerFetch();
         stopPacerToIdle();
         if (pacerSource === 'wiki') {
+          const token = pacerFetchToken;
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          pacerFetchController = controller;
           showPacerToast(t('pacerWikiLoading'), true, 0);
           pacerStartBtn.disabled = true;
           try {
-            const wikiItem = await fetchWikiItem(pacerTextLang);
+            const wikiItem = await fetchWikiItem(pacerTextLang, controller);
+            if (token !== pacerFetchToken || pacerSource !== 'wiki') return;
+            pacerFetchController = null;
             showPacerToast('', false, 0);
             pacerStartBtn.disabled = false;
             applyPacerTextItem(wikiItem);
             return;
           } catch (err) {
-            if (err && err.name === 'AbortError') return;
+            if (token !== pacerFetchToken) return;
+            pacerFetchController = null;
             pacerStartBtn.disabled = false;
+            if (err && err.name === 'AbortError') {
+              showPacerToast('', false, 0);
+              return;
+            }
+            if (pacerSource !== 'wiki') {
+              showPacerToast('', false, 0);
+              return;
+            }
             showPacerToast(t('pacerWikiFallback'), false, 4000);
             const fallback = pickLibraryItem(pacerTextLang);
             applyPacerTextItem(fallback);
             return;
           }
         }
-        showPacerToast('', false, 0);
         const libItem = pickLibraryItem(pacerTextLang);
         applyPacerTextItem(libItem);
       }
@@ -4321,7 +4358,7 @@
       }
 
       function startPacerReading() {
-        if (!pacerCurrentItem || pacerState !== 'idle') return;
+        if (pacerStartBtn.disabled || !pacerCurrentItem || pacerState !== 'idle') return;
         measurePacerLines();
         if (pacerLines.length === 0) return;
 
@@ -4914,9 +4951,12 @@
 
         journalModalTitleEl.textContent = t('journalModalTitle');
         closeJournalBtn.setAttribute('aria-label', t('closeLabel'));
-        journalTabSchulteBtn.textContent = t('tabSchulte');
-        journalTabColorBtn.textContent = t('tabColor');
-        journalTabPacerBtn.textContent = t('tabPacer');
+        journalTabSchulteFullEl.textContent = t('tabSchulte');
+        journalTabSchulteShortEl.textContent = t('tabSchulteShort');
+        journalTabColorFullEl.textContent = t('tabColor');
+        journalTabColorShortEl.textContent = t('tabColorShort');
+        journalTabPacerFullEl.textContent = t('tabPacer');
+        journalTabPacerShortEl.textContent = t('tabPacerShort');
         jColDateEl.textContent = t('jColDate');
         jColTypeEl.textContent = t('jColType');
         jColTimeEl.textContent = t('jColTime');
@@ -4988,10 +5028,7 @@
           resetColorRound();
         }
         if (activeTab === 'pacer') {
-          if (pacerFetchController) {
-            pacerFetchController.abort();
-            pacerFetchController = null;
-          }
+          cancelPendingPacerFetch();
           if (pacerState === 'countdown' || pacerState === 'running' || pacerState === 'paused') {
             stopPacerToIdle();
           }
