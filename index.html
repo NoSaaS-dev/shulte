@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Таблиці Шульте · Тест кольорів</title>
+  <title>Таблиці Шульте · Тест кольорів · Біжучий рядок</title>
   
   <!-- iOS & PWA standalone support -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,6 +49,9 @@
       --success-light: #dcfce7;
       --error: #dc2626;
       --error-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --pacer-band-bg: rgba(37, 99, 235, 0.11);
       --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
       --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
       --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06);
@@ -77,6 +80,9 @@
       --success-light: #14532d;
       --error: #ef4444;
       --error-light: #450a0a;
+      --warning: #f59e0b;
+      --warning-light: #451a03;
+      --pacer-band-bg: rgba(59, 130, 246, 0.22);
       --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
       --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.5);
       --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.6);
@@ -122,7 +128,7 @@
     /* Header Bar */
     header.top-bar {
       width: 100%;
-      max-width: 580px;
+      max-width: 660px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -153,13 +159,21 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: clamp(11.5px, 3vw, 13.5px);
+      font-size: clamp(11px, 2.2vw, 13px);
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.18s ease;
+    }
+
+    .tab-label-short {
+      display: none;
+    }
+
+    .tab-label-full {
+      display: inline;
     }
 
     .mode-tab-btn.active {
@@ -1253,6 +1267,512 @@
       flex-shrink: 0;
     }
 
+    /* ================= RUNNING LINE (PACER) STYLES ================= */
+    .pacer-controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .pacer-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .pacer-speed-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 9px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      flex: 1;
+      min-width: 175px;
+    }
+
+    .pacer-speed-value {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pacer-font-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .pacer-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 660px;
+      min-height: 0;
+      margin: 6px 0;
+      gap: 8px;
+    }
+
+    .pacer-reader-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-board);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pacer-card-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      background: var(--card-bg);
+    }
+
+    .pacer-title-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pacer-title-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pacer-line-counter {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pacer-action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pacer-btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .pacer-btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    .pacer-btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .pacer-btn-subtle {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .pacer-btn-subtle:hover {
+      border-color: var(--border);
+      background: var(--cell-hover);
+    }
+
+    .pacer-btn-danger {
+      border: 1px solid var(--error-light);
+      background: var(--error-light);
+      color: var(--error);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pacer-icon-small {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+    }
+
+    .pacer-toast {
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pacer-spinner {
+      width: 13px;
+      height: 13px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: pacerSpin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pacerSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .pacer-countdown-overlay {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 900;
+      min-width: 64px;
+      height: 52px;
+      padding: 0 18px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .pacer-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 20px 28px;
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+      user-select: none;
+    }
+
+    .pacer-text-column {
+      max-width: 60ch;
+      margin: 0 auto;
+      position: relative;
+      line-height: 1.72;
+      letter-spacing: 0.005em;
+    }
+
+    .pacer-text-column.font-sans {
+      font-family: var(--font-family);
+    }
+
+    .pacer-text-column.font-serif {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    .pacer-text-column.font-mono {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      letter-spacing: -0.01em;
+    }
+
+    .pacer-text-column.size-s { font-size: 15px; }
+    .pacer-text-column.size-m { font-size: 18px; }
+    .pacer-text-column.size-l { font-size: 21px; }
+
+    .pacer-highlight-band {
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 0;
+      height: 0;
+      background: var(--pacer-band-bg);
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: top 110ms ease, height 110ms ease, opacity 120ms ease;
+    }
+
+    .pacer-highlight-band.is-active {
+      opacity: 1;
+    }
+
+    .pacer-text-layer {
+      color: var(--text);
+      transition: filter 150ms ease, opacity 150ms ease;
+    }
+
+    .pacer-text-layer p {
+      margin: 0 0 0.85em 0;
+    }
+
+    .pacer-text-layer p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pacer-text-dim {
+      position: relative;
+      z-index: 1;
+      opacity: 0.22;
+    }
+
+    .pacer-text-bright {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: clip-path 110ms ease, filter 150ms ease, opacity 120ms ease;
+    }
+
+    .pacer-text-bright.is-active {
+      opacity: 1;
+    }
+
+    .pacer-text-layer.is-blurred {
+      filter: blur(6px);
+    }
+
+    /* Comprehension Stage */
+    .pacer-quiz-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-board);
+      box-shadow: var(--shadow-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pacer-quiz-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pacer-quiz-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pacer-quiz-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pacer-chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pacer-chip {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pacer-chip:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .pacer-chip.is-selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .pacer-chip.is-tp {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .pacer-chip.is-fn {
+      border: 1.5px dashed var(--warning);
+      background: var(--warning-light);
+      color: var(--warning);
+    }
+
+    .pacer-chip.is-fp {
+      border-color: var(--error);
+      background: var(--error-light);
+      color: var(--error);
+      text-decoration: line-through;
+    }
+
+    .pacer-chip:disabled {
+      cursor: default;
+    }
+
+    .pacer-quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pacer-selected-hint {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pacer-result-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .pacer-result-metrics {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pacer-score-big {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .pacer-result-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pacer-result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pacer-review-box {
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .pacer-review-box p {
+      margin: 0 0 0.7em 0;
+    }
+
+    .pacer-review-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pacer-mark-hit {
+      background: var(--success-light);
+      color: var(--success);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .pacer-mark-miss {
+      background: var(--warning-light);
+      color: var(--warning);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+      border-bottom: 1.5px dashed var(--warning);
+    }
+
+    .pacer-journal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pacer-journal-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
     /* Narrow mobile layout (<= 520px): stack top tabs & utility row to prevent overlap */
     @media (max-width: 520px) {
       header.top-bar,
@@ -1276,7 +1796,48 @@
         flex: 1;
         text-align: center;
         white-space: nowrap;
-        font-size: 13px;
+        font-size: 12.5px;
+        padding: 6px 6px;
+      }
+
+      .tab-label-full {
+        display: none;
+      }
+
+      .tab-label-short {
+        display: inline;
+      }
+
+      .pacer-controls-row,
+      .pacer-meta-row {
+        gap: 4px;
+      }
+
+      .pacer-speed-control {
+        min-width: 145px;
+        padding: 3px 7px;
+      }
+
+      .pacer-speed-value {
+        font-size: 10.5px;
+      }
+
+      .pacer-card-topbar {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+
+      .pacer-scroll-area {
+        padding: 12px 14px 20px;
+      }
+
+      .pacer-quiz-card {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+
+      .pacer-chip {
+        font-size: 12.5px;
         padding: 6px 10px;
       }
 
@@ -1358,13 +1919,21 @@
 
       .mode-tabs {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
       }
 
       .mode-tab-btn {
         text-align: center;
-        font-size: 11.5px;
-        padding: 6px 5px;
+        font-size: 11px;
+        padding: 6px 4px;
+      }
+
+      .tab-label-full {
+        display: none;
+      }
+
+      .tab-label-short {
+        display: inline;
       }
 
       .actions-group {
@@ -1384,10 +1953,12 @@
       }
 
       .board-container,
-      .color-stage {
+      .color-stage,
+      .pacer-stage {
         margin: 0;
         flex: 1;
         min-width: 0;
+        max-width: none;
       }
 
       .schulte-grid {
@@ -1433,8 +2004,18 @@
       <!-- Global Unified Nav: Top Tabs + Utility Controls -->
       <div class="global-nav">
         <div class="mode-tabs" id="modeTabs" role="tablist">
-          <button class="mode-tab-btn active" id="tabSchulteBtn" data-tab="schulte" role="tab" aria-selected="true" type="button">Таблиці Шульте</button>
-          <button class="mode-tab-btn" id="tabColorBtn" data-tab="color" role="tab" aria-selected="false" type="button">Тест кольорів</button>
+          <button class="mode-tab-btn active" id="tabSchulteBtn" data-tab="schulte" role="tab" aria-selected="true" type="button">
+            <span class="tab-label-full" id="tabSchulteFull">Таблиці Шульте</span>
+            <span class="tab-label-short" id="tabSchulteShort">Шульте</span>
+          </button>
+          <button class="mode-tab-btn" id="tabColorBtn" data-tab="color" role="tab" aria-selected="false" type="button">
+            <span class="tab-label-full" id="tabColorFull">Тест кольорів</span>
+            <span class="tab-label-short" id="tabColorShort">Кольори</span>
+          </button>
+          <button class="mode-tab-btn" id="tabPacerBtn" data-tab="pacer" role="tab" aria-selected="false" type="button">
+            <span class="tab-label-full" id="tabPacerFull">Біжучий рядок</span>
+            <span class="tab-label-short" id="tabPacerShort">Рядок</span>
+          </button>
         </div>
 
         <div class="actions-group">
@@ -1520,6 +2101,53 @@
           </div>
         </div>
       </div>
+
+      <!-- Running Line (Pacer) Tab Sub-Header -->
+      <div class="tab-subheader is-hidden" id="pacerHeader">
+        <div class="pacer-controls-row">
+          <div class="segmented-group" id="pacerLangSelector" role="group" aria-label="Мова тексту">
+            <button class="seg-btn active" data-plang="uk" type="button">UA</button>
+            <button class="seg-btn" data-plang="ru" type="button">RU</button>
+            <button class="seg-btn" data-plang="en" type="button">EN</button>
+          </div>
+
+          <div class="segmented-group" id="pacerVolumeSelector" role="group" aria-label="Обсяг тексту">
+            <button class="seg-btn active" id="pacerVolHalfBtn" data-vol="half" type="button">½ стор.</button>
+            <button class="seg-btn" id="pacerVolFullBtn" data-vol="full" type="button">1 стор.</button>
+          </div>
+
+          <div class="segmented-group" id="pacerSourceSelector" role="group" aria-label="Джерело тексту">
+            <button class="seg-btn active" id="pacerSrcLibBtn" data-src="library" type="button">Бібліотека</button>
+            <button class="seg-btn" id="pacerSrcWikiBtn" data-src="wiki" type="button">Вікіпедія</button>
+          </div>
+        </div>
+
+        <div class="pacer-meta-row">
+          <div class="pacer-speed-control">
+            <input class="speed-slider" id="pacerSpeedSlider" type="range" min="0.3" max="3.0" step="0.1" value="1.0" aria-label="Швидкість рядка">
+            <span class="pacer-speed-value" id="pacerSpeedValue">1.0 с · ~300 сл/хв</span>
+          </div>
+
+          <div class="pacer-font-controls">
+            <div class="segmented-group" id="pacerFontSelector" role="group" aria-label="Шрифт">
+              <button class="seg-btn active" data-pfont="sans" type="button">Sans</button>
+              <button class="seg-btn" data-pfont="serif" type="button">Serif</button>
+              <button class="seg-btn" data-pfont="mono" type="button">Mono</button>
+            </div>
+
+            <div class="segmented-group" id="pacerFontSizeSelector" role="group" aria-label="Розмір шрифту">
+              <button class="seg-btn" data-psize="s" type="button">S</button>
+              <button class="seg-btn active" data-psize="m" type="button">M</button>
+              <button class="seg-btn" data-psize="l" type="button">L</button>
+            </div>
+          </div>
+
+          <div class="best-score-pill">
+            <span id="pacerBestLabel">Рекорд:</span>
+            <strong id="pacerBestScoreText">--</strong>
+          </div>
+        </div>
+      </div>
     </header>
 
     <!-- Main Schulte Table Board -->
@@ -1551,6 +2179,73 @@
       </div>
 
       <div class="color-grid is-idle" id="colorGrid" role="group" aria-label="Палітра кольорів"></div>
+    </main>
+
+    <!-- Main Running Line (Pacer) Stage -->
+    <main class="pacer-stage is-hidden" id="pacerMain">
+      <!-- Part 1: Reading Card -->
+      <section class="pacer-reader-card" id="pacerReaderCard">
+        <div class="pacer-card-topbar">
+          <div class="pacer-title-group">
+            <span class="pacer-title-badge" id="pacerTitleBadge">...</span>
+            <span class="pacer-line-counter" id="pacerLineCounter">0</span>
+          </div>
+
+          <div class="pacer-action-group">
+            <button class="icon-btn pacer-icon-small" id="pacerNewTextBtn" type="button" title="Новий текст" aria-label="Новий текст">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button class="pacer-btn-primary" id="pacerStartBtn" type="button">Старт</button>
+            <button class="pacer-btn-subtle is-hidden" id="pacerPauseBtn" type="button">Пауза</button>
+            <button class="pacer-btn-danger is-hidden" id="pacerStopBtn" type="button">Стоп</button>
+          </div>
+        </div>
+
+        <div class="pacer-toast is-hidden" id="pacerToast" role="status" aria-live="polite">
+          <span class="pacer-spinner is-hidden" id="pacerToastSpinner"></span>
+          <span id="pacerToastText"></span>
+        </div>
+
+        <div class="pacer-countdown-overlay is-hidden" id="pacerCountdownOverlay" aria-live="assertive">3</div>
+
+        <div class="pacer-scroll-area" id="pacerScrollArea">
+          <div class="pacer-text-column font-sans size-m" id="pacerTextColumn">
+            <div class="pacer-highlight-band" id="pacerHighlightBand"></div>
+            <div class="pacer-text-layer pacer-text-dim" id="pacerTextDim"></div>
+            <div class="pacer-text-layer pacer-text-bright" id="pacerTextBright" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 2: Comprehension Check Card -->
+      <section class="pacer-quiz-card is-hidden" id="pacerQuizCard">
+        <div class="pacer-quiz-header">
+          <div class="pacer-quiz-title" id="pacerQuizTitle">Перевірка розуміння</div>
+          <div class="pacer-quiz-subtitle" id="pacerQuizSubtitle">Оберіть слова, які зустрічалися в тексті:</div>
+        </div>
+
+        <div class="pacer-chips-grid" id="pacerChipsGrid"></div>
+
+        <div class="pacer-quiz-footer" id="pacerQuizFooter">
+          <span class="pacer-selected-hint" id="pacerSelectedHint">Обрано: 0</span>
+          <button class="pacer-btn-primary" id="pacerCheckBtn" type="button">Перевірити</button>
+        </div>
+
+        <div class="pacer-result-box is-hidden" id="pacerResultBox">
+          <div class="pacer-result-metrics">
+            <span class="pacer-score-big" id="pacerScoreBig">0.00</span>
+            <div class="pacer-result-pills" id="pacerResultPills"></div>
+          </div>
+
+          <div class="pacer-result-actions">
+            <button class="pacer-btn-subtle" id="pacerReviewToggleBtn" type="button">Переглянути текст</button>
+            <button class="pacer-btn-primary" id="pacerNextTextBtn" type="button">Наступний текст</button>
+            <button class="pacer-btn-subtle" id="pacerOpenJournalBtn" type="button">Журнал</button>
+          </div>
+
+          <div class="pacer-review-box is-hidden" id="pacerReviewBox"></div>
+        </div>
+      </section>
     </main>
 
     <!-- Bottom Utility Bar -->
@@ -1605,6 +2300,7 @@
       <div class="journal-tabs" id="journalTabs" role="tablist">
         <button class="journal-tab-btn active" id="journalTabSchulte" data-jtab="schulte" role="tab" aria-selected="true" type="button">Таблиці Шульте</button>
         <button class="journal-tab-btn" id="journalTabColor" data-jtab="color" role="tab" aria-selected="false" type="button">Тест кольорів</button>
+        <button class="journal-tab-btn" id="journalTabPacer" data-jtab="pacer" role="tab" aria-selected="false" type="button">Біжучий рядок</button>
       </div>
 
       <div class="journal-list-container">
@@ -1620,6 +2316,7 @@
           <tbody id="journalTableBody"></tbody>
         </table>
         <div class="color-journal-list is-hidden" id="colorJournalList"></div>
+        <div class="pacer-journal-list is-hidden" id="pacerJournalList"></div>
         <div class="empty-state" id="journalEmptyState" style="display:none;"></div>
       </div>
 
@@ -1650,6 +2347,7 @@
     </div>
   </div>
 
+  <script src="texts.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1660,9 +2358,13 @@
 
       const I18N = {
         uk: {
-          pageTitle: 'Таблиці Шульте · Тест кольорів',
+          pageTitle: 'Таблиці Шульте · Тест кольорів · Біжучий рядок',
           tabSchulte: 'Таблиці Шульте',
           tabColor: 'Тест кольорів',
+          tabPacer: 'Біжучий рядок',
+          tabSchulteShort: 'Шульте',
+          tabColorShort: 'Кольори',
+          tabPacerShort: 'Рядок',
           langTitle: 'Мова інтерфейсу (UA / EN / RU)',
           soundTitle: 'Перемкнути звук',
           themeTitle: 'Тема (світла / темна)',
@@ -1722,12 +2424,42 @@
           pwaStep1: 'Натисніть кнопку «Поділитися» (⎋ або квадрат зі стрілкою вгору) у Safari.',
           pwaStep2: 'Прокрутіть меню вниз та виберіть «На початковий екран» (⊞).',
           pwaStep3: 'Натисніть «Додати» у верхньому правому куті.',
-          pwaClose: 'Зрозуміло'
+          pwaClose: 'Зрозуміло',
+          pacerHint: 'Стеж за підсвіченим рядком, а потім обери слова з тексту.',
+          pacerVolHalf: '½ стор.',
+          pacerVolFull: '1 стор.',
+          pacerSrcLib: 'Бібліотека',
+          pacerSrcWiki: 'Вікіпедія',
+          pacerWpmUnit: 'сл/хв',
+          pacerLinesUnit: 'ряд.',
+          pacerNewTextTitle: 'Новий текст',
+          pacerPauseBtn: 'Пауза',
+          pacerResumeBtn: 'Продовжити',
+          pacerStopBtn: 'Стоп',
+          pacerWikiLoading: 'Завантаження статті з Вікіпедії…',
+          pacerWikiFallback: 'Вікіпедія недоступна — використано текст із бібліотеки.',
+          pacerQuizTitle: 'Перевірка розуміння',
+          pacerQuizSubtitle: 'Оберіть слова, які зустрічалися в прочитаному тексті:',
+          pacerSelected: (n) => `Обрано: ${n}`,
+          pacerCheckBtn: 'Перевірити',
+          pacerHitsChip: (tp, total) => `Влучно: ${tp}/${total}`,
+          pacerFalseChip: (fp) => `Хибних: ${fp}`,
+          pacerNewRecord: '🏆 Новий рекорд!',
+          pacerReviewShow: 'Переглянути текст',
+          pacerReviewHide: 'Сховати текст',
+          pacerNextText: 'Наступний текст',
+          pacerJournalBtn: 'Журнал',
+          emptyPacer: 'Поки немає збережених спроб.\nПрочитайте перший текст у «Біжучому рядку»!',
+          confirmClearPacer: 'Очистити історію «Біжучий рядок»?'
         },
         en: {
-          pageTitle: 'Schulte Tables · Color Test',
+          pageTitle: 'Schulte Tables · Color Test · Pacer Read',
           tabSchulte: 'Schulte Tables',
           tabColor: 'Color Test',
+          tabPacer: 'Pacer Read',
+          tabSchulteShort: 'Schulte',
+          tabColorShort: 'Colors',
+          tabPacerShort: 'Pacer',
           langTitle: 'Language (UA / EN / RU)',
           soundTitle: 'Toggle sound',
           themeTitle: 'Theme (Light / Dark)',
@@ -1787,12 +2519,42 @@
           pwaStep1: 'Tap the "Share" button (⎋ or square with upward arrow) in Safari.',
           pwaStep2: 'Scroll down and choose "Add to Home Screen" (⊞).',
           pwaStep3: 'Tap "Add" in the top-right corner.',
-          pwaClose: 'Got it'
+          pwaClose: 'Got it',
+          pacerHint: 'Follow the highlighted line, then pick words from the text.',
+          pacerVolHalf: '½ page',
+          pacerVolFull: '1 page',
+          pacerSrcLib: 'Library',
+          pacerSrcWiki: 'Wikipedia',
+          pacerWpmUnit: 'wpm',
+          pacerLinesUnit: 'lines',
+          pacerNewTextTitle: 'New text',
+          pacerPauseBtn: 'Pause',
+          pacerResumeBtn: 'Resume',
+          pacerStopBtn: 'Stop',
+          pacerWikiLoading: 'Loading article from Wikipedia…',
+          pacerWikiFallback: 'Wikipedia unavailable — using built-in library text.',
+          pacerQuizTitle: 'Comprehension Check',
+          pacerQuizSubtitle: 'Select the words that appeared in the passage:',
+          pacerSelected: (n) => `Selected: ${n}`,
+          pacerCheckBtn: 'Check',
+          pacerHitsChip: (tp, total) => `Hits: ${tp}/${total}`,
+          pacerFalseChip: (fp) => `False picks: ${fp}`,
+          pacerNewRecord: '🏆 New record!',
+          pacerReviewShow: 'Review Text',
+          pacerReviewHide: 'Hide Text',
+          pacerNextText: 'Next Text',
+          pacerJournalBtn: 'Journal',
+          emptyPacer: 'No Pacer Read sessions yet.\nComplete your first passage!',
+          confirmClearPacer: 'Clear "Pacer Read" history?'
         },
         ru: {
-          pageTitle: 'Таблицы Шульте · Тест цветов',
+          pageTitle: 'Таблицы Шульте · Тест цветов · Бегущая строка',
           tabSchulte: 'Таблицы Шульте',
           tabColor: 'Тест цветов',
+          tabPacer: 'Бегущая строка',
+          tabSchulteShort: 'Шульте',
+          tabColorShort: 'Цвета',
+          tabPacerShort: 'Строка',
           langTitle: 'Язык интерфейса (UA / EN / RU)',
           soundTitle: 'Переключить звук',
           themeTitle: 'Тема (светлая / тёмная)',
@@ -1852,7 +2614,33 @@
           pwaStep1: 'Нажмите кнопку «Поделиться» (⎋ или квадрат со стрелкой вверх) в Safari.',
           pwaStep2: 'Прокрутите меню вниз и выберите «На экран „Домой“» (⊞).',
           pwaStep3: 'Нажмите «Добавить» в правом верхнем углу.',
-          pwaClose: 'Понятно'
+          pwaClose: 'Понятно',
+          pacerHint: 'Следи за подсвеченной строкой, затем выбери слова из текста.',
+          pacerVolHalf: '½ стр.',
+          pacerVolFull: '1 стр.',
+          pacerSrcLib: 'Библиотека',
+          pacerSrcWiki: 'Википедия',
+          pacerWpmUnit: 'сл/мин',
+          pacerLinesUnit: 'стр.',
+          pacerNewTextTitle: 'Новый текст',
+          pacerPauseBtn: 'Пауза',
+          pacerResumeBtn: 'Продолжить',
+          pacerStopBtn: 'Стоп',
+          pacerWikiLoading: 'Загрузка статьи из Википедии…',
+          pacerWikiFallback: 'Википедия недоступна — выбран текст из библиотеки.',
+          pacerQuizTitle: 'Проверка понимания',
+          pacerQuizSubtitle: 'Выберите слова, которые встречались в прочитанном тексте:',
+          pacerSelected: (n) => `Выбрано: ${n}`,
+          pacerCheckBtn: 'Проверить',
+          pacerHitsChip: (tp, total) => `Верно: ${tp}/${total}`,
+          pacerFalseChip: (fp) => `Ошибок: ${fp}`,
+          pacerNewRecord: '🏆 Новый рекорд!',
+          pacerReviewShow: 'Показать текст',
+          pacerReviewHide: 'Скрыть текст',
+          pacerNextText: 'Следующий текст',
+          pacerJournalBtn: 'Журнал',
+          emptyPacer: 'Пока нет сохранённых попыток.\nПрочитайте первый текст в «Бегущей строке»!',
+          confirmClearPacer: 'Очистить историю «Бегущая строка»?'
         }
       };
 
@@ -2061,10 +2849,37 @@
       let colorTotalShown = 0;
       let colorCardFlashTimer = null;
 
+      // Running Line (Pacer) State
+      let pacerTextLang = 'uk';      // 'uk' | 'ru' | 'en'
+      let pacerVolume = 'half';      // 'half' | 'full'
+      let pacerSource = 'library';   // 'library' | 'wiki'
+      let pacerSpeedSec = 1.0;       // 0.3 .. 3.0
+      let pacerFont = 'sans';        // 'sans' | 'serif' | 'mono'
+      let pacerFontSize = 'm';       // 's' | 'm' | 'l'
+      let pacerState = 'idle';       // 'idle' | 'countdown' | 'running' | 'paused' | 'quiz' | 'results'
+      let pacerCurrentItem = null;   // { id, title, fullText, displayText, source, lang, keywords, distractors }
+      let pacerLastTextId = null;
+      let pacerLines = [];           // [{ top, bottom, height }]
+      let pacerLineIdx = -1;
+      let pacerTimerId = null;
+      let pacerCountdownId = null;
+      let pacerToastTimerId = null;
+      let pacerFetchController = null;
+      let pacerMeasureRaf = null;
+      let pacerQuizItems = [];       // [{ word, isKeyword, selected }]
+      let pacerLastResult = null;    // { score, tp, fp, total, wpm, isRecord, speedSec, hitSet, missSet }
+
       // DOM Elements — Global Nav
       const modeTabsEl = document.getElementById('modeTabs');
       const tabSchulteBtn = document.getElementById('tabSchulteBtn');
       const tabColorBtn = document.getElementById('tabColorBtn');
+      const tabPacerBtn = document.getElementById('tabPacerBtn');
+      const tabSchulteFullEl = document.getElementById('tabSchulteFull');
+      const tabSchulteShortEl = document.getElementById('tabSchulteShort');
+      const tabColorFullEl = document.getElementById('tabColorFull');
+      const tabColorShortEl = document.getElementById('tabColorShort');
+      const tabPacerFullEl = document.getElementById('tabPacerFull');
+      const tabPacerShortEl = document.getElementById('tabPacerShort');
       const langBtn = document.getElementById('langBtn');
       const soundBtn = document.getElementById('soundBtn');
       const soundMutedIcon = document.getElementById('soundMutedIcon');
@@ -2115,6 +2930,53 @@
       const countdownFillEl = document.getElementById('countdownFill');
       const colorGridEl = document.getElementById('colorGrid');
 
+      // DOM Elements — Running Line (Pacer)
+      const pacerHeaderEl = document.getElementById('pacerHeader');
+      const pacerMainEl = document.getElementById('pacerMain');
+      const pacerLangSelectorEl = document.getElementById('pacerLangSelector');
+      const pacerVolumeSelectorEl = document.getElementById('pacerVolumeSelector');
+      const pacerVolHalfBtn = document.getElementById('pacerVolHalfBtn');
+      const pacerVolFullBtn = document.getElementById('pacerVolFullBtn');
+      const pacerSourceSelectorEl = document.getElementById('pacerSourceSelector');
+      const pacerSrcLibBtn = document.getElementById('pacerSrcLibBtn');
+      const pacerSrcWikiBtn = document.getElementById('pacerSrcWikiBtn');
+      const pacerSpeedSliderEl = document.getElementById('pacerSpeedSlider');
+      const pacerSpeedValueEl = document.getElementById('pacerSpeedValue');
+      const pacerFontSelectorEl = document.getElementById('pacerFontSelector');
+      const pacerFontSizeSelectorEl = document.getElementById('pacerFontSizeSelector');
+      const pacerBestLabelEl = document.getElementById('pacerBestLabel');
+      const pacerBestScoreTextEl = document.getElementById('pacerBestScoreText');
+      const pacerReaderCardEl = document.getElementById('pacerReaderCard');
+      const pacerTitleBadgeEl = document.getElementById('pacerTitleBadge');
+      const pacerLineCounterEl = document.getElementById('pacerLineCounter');
+      const pacerNewTextBtn = document.getElementById('pacerNewTextBtn');
+      const pacerStartBtn = document.getElementById('pacerStartBtn');
+      const pacerPauseBtn = document.getElementById('pacerPauseBtn');
+      const pacerStopBtn = document.getElementById('pacerStopBtn');
+      const pacerToastEl = document.getElementById('pacerToast');
+      const pacerToastSpinnerEl = document.getElementById('pacerToastSpinner');
+      const pacerToastTextEl = document.getElementById('pacerToastText');
+      const pacerCountdownOverlayEl = document.getElementById('pacerCountdownOverlay');
+      const pacerScrollAreaEl = document.getElementById('pacerScrollArea');
+      const pacerTextColumnEl = document.getElementById('pacerTextColumn');
+      const pacerHighlightBandEl = document.getElementById('pacerHighlightBand');
+      const pacerTextDimEl = document.getElementById('pacerTextDim');
+      const pacerTextBrightEl = document.getElementById('pacerTextBright');
+      const pacerQuizCardEl = document.getElementById('pacerQuizCard');
+      const pacerQuizTitleEl = document.getElementById('pacerQuizTitle');
+      const pacerQuizSubtitleEl = document.getElementById('pacerQuizSubtitle');
+      const pacerChipsGridEl = document.getElementById('pacerChipsGrid');
+      const pacerQuizFooterEl = document.getElementById('pacerQuizFooter');
+      const pacerSelectedHintEl = document.getElementById('pacerSelectedHint');
+      const pacerCheckBtn = document.getElementById('pacerCheckBtn');
+      const pacerResultBoxEl = document.getElementById('pacerResultBox');
+      const pacerScoreBigEl = document.getElementById('pacerScoreBig');
+      const pacerResultPillsEl = document.getElementById('pacerResultPills');
+      const pacerReviewToggleBtn = document.getElementById('pacerReviewToggleBtn');
+      const pacerNextTextBtn = document.getElementById('pacerNextTextBtn');
+      const pacerOpenJournalBtn = document.getElementById('pacerOpenJournalBtn');
+      const pacerReviewBoxEl = document.getElementById('pacerReviewBox');
+
       // DOM Elements — Footer & Modals
       const bottomHintTextEl = document.getElementById('bottomHintText');
       const pwaHelpBtn = document.getElementById('pwaHelpBtn');
@@ -2142,6 +3004,7 @@
       const journalTabsEl = document.getElementById('journalTabs');
       const journalTabSchulteBtn = document.getElementById('journalTabSchulte');
       const journalTabColorBtn = document.getElementById('journalTabColor');
+      const journalTabPacerBtn = document.getElementById('journalTabPacer');
       const schulteJournalTableEl = document.getElementById('schulteJournalTable');
       const jColDateEl = document.getElementById('jColDate');
       const jColTypeEl = document.getElementById('jColType');
@@ -2149,6 +3012,7 @@
       const jColAvgEl = document.getElementById('jColAvg');
       const journalTableBody = document.getElementById('journalTableBody');
       const colorJournalListEl = document.getElementById('colorJournalList');
+      const pacerJournalListEl = document.getElementById('pacerJournalList');
       const journalEmptyState = document.getElementById('journalEmptyState');
       const closeJournalBtn = document.getElementById('closeJournalBtn');
       const doneJournalBtn = document.getElementById('doneJournalBtn');
@@ -2966,25 +3830,852 @@
         finishOverlay.classList.add('visible');
       }
 
-      // ================= TWO-TAB JOURNAL RENDERER =================
+      // ================= RUNNING LINE (PACER) ENGINE =================
+      const PACER_WORD_RE = /[A-Za-zА-Яа-яІіЇїЄєҐґЁё''`-]+/g;
+
+      function pacerTokenize(text) {
+        return (text || '').match(PACER_WORD_RE) || [];
+      }
+
+      function getPacerJournal() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem('pacer_journal_v1') || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function savePacerEntry(entry) {
+        const list = getPacerJournal();
+        list.unshift(entry);
+        if (list.length > 60) list.length = 60;
+        localStorage.setItem('pacer_journal_v1', JSON.stringify(list));
+      }
+
+      function getPacerBest() {
+        const bestScore = parseFloat(localStorage.getItem('pacer_best_score'));
+        const bestWpm = parseInt(localStorage.getItem('pacer_best_wpm'), 10);
+        return {
+          score: Number.isFinite(bestScore) ? bestScore : null,
+          wpm: Number.isFinite(bestWpm) && bestWpm > 0 ? bestWpm : null
+        };
+      }
+
+      function updatePacerBestDisplay() {
+        const best = getPacerBest();
+        if (best.score === null) {
+          pacerBestScoreTextEl.textContent = '--';
+          return;
+        }
+        const scorePart = best.score.toFixed(2);
+        if (best.wpm !== null) {
+          pacerBestScoreTextEl.textContent = `${scorePart} · ${best.wpm} ${t('pacerWpmUnit')}`;
+        } else {
+          pacerBestScoreTextEl.textContent = scorePart;
+        }
+      }
+
+      function getPacerSeenMap() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem('pacer_seen_v1') || '{}');
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function markPacerSeen(lang, id) {
+        const map = getPacerSeenMap();
+        if (!Array.isArray(map[lang])) map[lang] = [];
+        if (!map[lang].includes(id)) map[lang].push(id);
+        localStorage.setItem('pacer_seen_v1', JSON.stringify(map));
+      }
+
+      function sliceTextAtSentence(fullText, targetRatio, maxWords) {
+        const clean = (fullText || '').trim();
+        if (!clean) return '';
+        if (maxWords) {
+          const tokens = pacerTokenize(clean);
+          if (tokens.length <= maxWords) return clean;
+        }
+        const targetChars = Math.floor(clean.length * targetRatio);
+        const endings = [];
+        const re = /[.!?](?=\s|$)/g;
+        let m;
+        while ((m = re.exec(clean)) !== null) {
+          endings.push(m.index + 1);
+        }
+        if (endings.length === 0) return clean;
+        let bestPos = endings[0];
+        let bestDist = Math.abs(bestPos - targetChars);
+        for (let i = 1; i < endings.length; i++) {
+          const dist = Math.abs(endings[i] - targetChars);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestPos = endings[i];
+          }
+        }
+        return clean.slice(0, bestPos).trim();
+      }
+
+      function showPacerToast(msg, showSpinner, autoHideMs) {
+        if (pacerToastTimerId) {
+          clearTimeout(pacerToastTimerId);
+          pacerToastTimerId = null;
+        }
+        if (!msg) {
+          pacerToastEl.classList.add('is-hidden');
+          return;
+        }
+        pacerToastTextEl.textContent = msg;
+        pacerToastSpinnerEl.classList.toggle('is-hidden', !showSpinner);
+        pacerToastEl.classList.remove('is-hidden');
+        if (autoHideMs > 0) {
+          pacerToastTimerId = setTimeout(() => {
+            pacerToastEl.classList.add('is-hidden');
+            pacerToastTimerId = null;
+          }, autoHideMs);
+        }
+      }
+
+      function extractKeywordsFromText(displayText, lang, count, excludeSet) {
+        const stops = new Set(((window.PACER_STOPWORDS && window.PACER_STOPWORDS[lang]) || []).map((w) => w.toLowerCase()));
+        const tokens = pacerTokenize(displayText);
+        const buckets = [[], [], []];
+        const total = tokens.length || 1;
+        const seenLower = new Set(excludeSet || []);
+
+        for (let i = 0; i < tokens.length; i++) {
+          const raw = tokens[i];
+          const clean = raw.replace(/^['`-]+|['`-]+$/g, '');
+          const lower = clean.toLowerCase();
+          if (clean.length < 6) continue;
+          if (stops.has(lower) || seenLower.has(lower)) continue;
+          seenLower.add(lower);
+          const bucketIdx = Math.min(2, Math.floor((i / total) * 3));
+          buckets[bucketIdx].push(clean);
+        }
+
+        buckets.forEach((b) => secureShuffle(b));
+        const picked = [];
+        let round = 0;
+        while (picked.length < count) {
+          let added = false;
+          for (let b = 0; b < 3 && picked.length < count; b++) {
+            if (round < buckets[b].length) {
+              picked.push(buckets[b][round]);
+              added = true;
+            }
+          }
+          if (!added) break;
+          round++;
+        }
+        return picked;
+      }
+
+      function buildPacerQuizPool(item) {
+        const displayText = item.displayText || '';
+        const textLower = displayText.toLowerCase();
+        const wordsLowerSet = new Set(pacerTokenize(displayText).map((w) => w.toLowerCase()));
+        const trueKeywords = [];
+        const chosenLower = new Set();
+
+        if (Array.isArray(item.keywords)) {
+          const valid = item.keywords.filter((kw) => wordsLowerSet.has(kw.toLowerCase()));
+          secureShuffle(valid);
+          for (let i = 0; i < valid.length && trueKeywords.length < 8; i++) {
+            const lower = valid[i].toLowerCase();
+            if (!chosenLower.has(lower)) {
+              chosenLower.add(lower);
+              trueKeywords.push(valid[i]);
+            }
+          }
+        }
+
+        if (trueKeywords.length < 8) {
+          const extra = extractKeywordsFromText(displayText, item.lang, 8 - trueKeywords.length, chosenLower);
+          extra.forEach((w) => {
+            chosenLower.add(w.toLowerCase());
+            trueKeywords.push(w);
+          });
+        }
+
+        const distractors = [];
+        const distLower = new Set(chosenLower);
+        const addCandidates = (list) => {
+          if (!Array.isArray(list)) return;
+          const copy = list.slice();
+          secureShuffle(copy);
+          for (let i = 0; i < copy.length && distractors.length < 5; i++) {
+            const w = copy[i];
+            const lw = w.toLowerCase();
+            if (distLower.has(lw) || wordsLowerSet.has(lw) || textLower.includes(lw)) continue;
+            distLower.add(lw);
+            distractors.push(w);
+          }
+        };
+
+        addCandidates(item.distractors);
+        if (distractors.length < 5 && window.PACER_TEXTS && Array.isArray(window.PACER_TEXTS[item.lang])) {
+          const fallbackPool = [];
+          window.PACER_TEXTS[item.lang].forEach((entry) => {
+            if (Array.isArray(entry.distractors)) fallbackPool.push(...entry.distractors);
+            if (Array.isArray(entry.keywords)) fallbackPool.push(...entry.keywords);
+          });
+          addCandidates(fallbackPool);
+        }
+
+        const combined = [
+          ...trueKeywords.map((word) => ({ word, isKeyword: true, selected: false })),
+          ...distractors.map((word) => ({ word, isKeyword: false, selected: false }))
+        ];
+        return secureShuffle(combined);
+      }
+
+      function pickLibraryItem(lang) {
+        const pool = (window.PACER_TEXTS && window.PACER_TEXTS[lang]) || [];
+        if (pool.length === 0) return null;
+
+        const seenMap = getPacerSeenMap();
+        let seen = Array.isArray(seenMap[lang]) ? seenMap[lang] : [];
+        let unseen = pool.filter((item) => !seen.includes(item.id));
+
+        if (unseen.length === 0) {
+          // Pool exhausted: reset seen list while avoiding immediate repeat of last text
+          seenMap[lang] = [];
+          localStorage.setItem('pacer_seen_v1', JSON.stringify(seenMap));
+          unseen = pool.filter((item) => item.id !== pacerLastTextId);
+          if (unseen.length === 0) unseen = pool;
+        }
+
+        const picked = unseen[getSecureRandomInt(unseen.length)];
+        pacerLastTextId = picked.id;
+        return {
+          id: picked.id,
+          title: picked.title,
+          fullText: picked.text,
+          source: 'library',
+          lang,
+          keywords: picked.keywords || [],
+          distractors: picked.distractors || []
+        };
+      }
+
+      async function fetchWikiItem(lang) {
+        if (pacerFetchController) {
+          pacerFetchController.abort();
+        }
+        pacerFetchController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=10&prop=extracts&explaintext=1&exchars=1900&format=json&origin=*`;
+        const resp = await fetch(url, pacerFetchController ? { signal: pacerFetchController.signal } : undefined);
+        if (!resp.ok) throw new Error('Wiki HTTP ' + resp.status);
+        const data = await resp.json();
+        const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+        const seenMap = getPacerSeenMap();
+        const seen = Array.isArray(seenMap[lang]) ? seenMap[lang] : [];
+
+        for (let i = 0; i < pages.length; i++) {
+          const p = pages[i];
+          if (!p || !p.extract || !p.title) continue;
+          const wikiId = `wiki-${lang}-${p.pageid}`;
+          if (seen.includes(wikiId) || wikiId === pacerLastTextId) continue;
+          const cleaned = p.extract
+            .replace(/^=+\s*.*?\s*=+$/gm, '')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+          if (cleaned.length < 800) continue;
+          const trimmedFull = sliceTextAtSentence(cleaned, 1.0, 300);
+          if (pacerTokenize(trimmedFull).length < 120) continue;
+          pacerLastTextId = wikiId;
+          return {
+            id: wikiId,
+            title: p.title,
+            fullText: trimmedFull,
+            source: 'wiki',
+            lang,
+            keywords: [],
+            distractors: []
+          };
+        }
+        throw new Error('No suitable Wikipedia extract');
+      }
+
+      function renderPacerParagraphs(container, text) {
+        container.replaceChildren();
+        const paragraphs = (text || '').split(/\n+/).map((p) => p.trim()).filter(Boolean);
+        const frag = document.createDocumentFragment();
+        paragraphs.forEach((para) => {
+          const p = document.createElement('p');
+          p.textContent = para;
+          frag.appendChild(p);
+        });
+        container.appendChild(frag);
+      }
+
+      function estimatePacerWpm() {
+        if (!pacerCurrentItem || !pacerCurrentItem.displayText) return 0;
+        const words = pacerTokenize(pacerCurrentItem.displayText).length;
+        const lineCount = pacerLines.length > 0 ? pacerLines.length : Math.max(1, Math.round(words / 9));
+        const totalSec = lineCount * pacerSpeedSec;
+        if (totalSec <= 0) return 0;
+        return Math.round((words / totalSec) * 60);
+      }
+
+      function updatePacerSpeedDisplay() {
+        const wpm = estimatePacerWpm();
+        const wpmPart = wpm > 0 ? ` · ~${wpm} ${t('pacerWpmUnit')}` : '';
+        pacerSpeedValueEl.textContent = `${pacerSpeedSec.toFixed(1)} ${t('secUnit')}${wpmPart}`;
+      }
+
+      function updatePacerLineCounter() {
+        const total = pacerLines.length;
+        if (pacerState === 'running' || pacerState === 'paused') {
+          pacerLineCounterEl.textContent = `${Math.min(total, pacerLineIdx + 1)} / ${total}`;
+        } else {
+          pacerLineCounterEl.textContent = `${total} ${t('pacerLinesUnit')}`;
+        }
+      }
+
+      function measurePacerLines() {
+        const containerRect = pacerTextDimEl.getBoundingClientRect();
+        if (!containerRect || containerRect.width === 0 || containerRect.height === 0) {
+          return;
+        }
+        const rawLines = [];
+        const walker = document.createTreeWalker(pacerTextDimEl, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (!node.nodeValue || !node.nodeValue.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const rects = range.getClientRects();
+          for (let i = 0; i < rects.length; i++) {
+            const r = rects[i];
+            if (r.width < 0.5 || r.height < 0.5) continue;
+            const relTop = r.top - containerRect.top;
+            const relBottom = r.bottom - containerRect.top;
+            let matched = null;
+            for (let j = rawLines.length - 1; j >= 0; j--) {
+              if (Math.abs(relTop - rawLines[j].top) <= 4) {
+                matched = rawLines[j];
+                break;
+              }
+            }
+            if (matched) {
+              matched.top = Math.min(matched.top, relTop);
+              matched.bottom = Math.max(matched.bottom, relBottom);
+            } else {
+              rawLines.push({ top: relTop, bottom: relBottom });
+            }
+          }
+        }
+        rawLines.sort((a, b) => a.top - b.top);
+        pacerLines = rawLines.map((l) => ({
+          top: l.top,
+          bottom: l.bottom,
+          height: Math.max(1, l.bottom - l.top)
+        }));
+
+        updatePacerLineCounter();
+        updatePacerSpeedDisplay();
+
+        if ((pacerState === 'running' || pacerState === 'paused') && pacerLines.length > 0) {
+          pacerLineIdx = Math.min(pacerLineIdx, pacerLines.length - 1);
+          applyPacerHighlight(pacerLineIdx, false);
+        }
+      }
+
+      function schedulePacerMeasure() {
+        if (pacerMeasureRaf) cancelAnimationFrame(pacerMeasureRaf);
+        pacerMeasureRaf = requestAnimationFrame(() => {
+          pacerMeasureRaf = null;
+          measurePacerLines();
+        });
+      }
+
+      function applyPacerHighlight(idx, smoothScroll) {
+        if (idx < 0 || idx >= pacerLines.length) {
+          pacerHighlightBandEl.classList.remove('is-active');
+          pacerTextBrightEl.classList.remove('is-active');
+          return;
+        }
+        const line = pacerLines[idx];
+        const containerHeight = pacerTextDimEl.scrollHeight || pacerTextDimEl.getBoundingClientRect().height || 1;
+        const pad = 2;
+        pacerHighlightBandEl.style.top = `${Math.max(0, line.top - pad)}px`;
+        pacerHighlightBandEl.style.height = `${line.height + pad * 2}px`;
+        pacerHighlightBandEl.classList.add('is-active');
+
+        const topClip = Math.max(0, line.top - 1);
+        const bottomClip = Math.max(0, containerHeight - line.bottom - 1);
+        pacerTextBrightEl.style.clipPath = `inset(${topClip}px 0px ${bottomClip}px 0px)`;
+        pacerTextBrightEl.classList.add('is-active');
+
+        updatePacerLineCounter();
+
+        if (smoothScroll !== false) {
+          const targetScroll = line.top + line.height / 2 - pacerScrollAreaEl.clientHeight / 2;
+          pacerScrollAreaEl.scrollTo({
+            top: Math.max(0, targetScroll),
+            behavior: 'smooth'
+          });
+        }
+      }
+
+      function clearPacerTimers() {
+        if (pacerTimerId) {
+          clearTimeout(pacerTimerId);
+          pacerTimerId = null;
+        }
+        if (pacerCountdownId) {
+          clearTimeout(pacerCountdownId);
+          pacerCountdownId = null;
+        }
+      }
+
+      function syncPacerActionButtons() {
+        const isIdle = pacerState === 'idle';
+        const isRunning = pacerState === 'running';
+        const isPaused = pacerState === 'paused';
+        const isCountdown = pacerState === 'countdown';
+
+        pacerNewTextBtn.classList.toggle('is-hidden', !isIdle);
+        pacerStartBtn.classList.toggle('is-hidden', !isIdle);
+        pacerPauseBtn.classList.toggle('is-hidden', !(isRunning || isPaused));
+        pacerStopBtn.classList.toggle('is-hidden', !(isCountdown || isRunning || isPaused));
+        pacerPauseBtn.textContent = isPaused ? t('pacerResumeBtn') : t('pacerPauseBtn');
+
+        pacerTextDimEl.classList.toggle('is-blurred', isPaused);
+        pacerTextBrightEl.classList.toggle('is-blurred', isPaused);
+
+        const showQuiz = pacerState === 'quiz' || pacerState === 'results';
+        pacerReaderCardEl.classList.toggle('is-hidden', showQuiz);
+        pacerQuizCardEl.classList.toggle('is-hidden', !showQuiz);
+      }
+
+      function applyPacerTextItem(item) {
+        if (!item) return;
+        const displayText = pacerVolume === 'half'
+          ? sliceTextAtSentence(item.fullText, 0.5)
+          : item.fullText;
+        pacerCurrentItem = { ...item, displayText };
+        pacerTitleBadgeEl.textContent = pacerCurrentItem.title;
+        renderPacerParagraphs(pacerTextDimEl, displayText);
+        renderPacerParagraphs(pacerTextBrightEl, displayText);
+        pacerScrollAreaEl.scrollTop = 0;
+        pacerLineIdx = -1;
+        applyPacerHighlight(-1, false);
+        schedulePacerMeasure();
+      }
+
+      function stopPacerToIdle() {
+        clearPacerTimers();
+        pacerState = 'idle';
+        pacerLineIdx = -1;
+        pacerCountdownOverlayEl.classList.add('is-hidden');
+        applyPacerHighlight(-1, false);
+        pacerScrollAreaEl.scrollTop = 0;
+        syncPacerActionButtons();
+        updatePacerLineCounter();
+      }
+
+      async function loadNextPacerText() {
+        stopPacerToIdle();
+        if (pacerSource === 'wiki') {
+          showPacerToast(t('pacerWikiLoading'), true, 0);
+          pacerStartBtn.disabled = true;
+          try {
+            const wikiItem = await fetchWikiItem(pacerTextLang);
+            showPacerToast('', false, 0);
+            pacerStartBtn.disabled = false;
+            applyPacerTextItem(wikiItem);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            pacerStartBtn.disabled = false;
+            showPacerToast(t('pacerWikiFallback'), false, 4000);
+            const fallback = pickLibraryItem(pacerTextLang);
+            applyPacerTextItem(fallback);
+            return;
+          }
+        }
+        showPacerToast('', false, 0);
+        const libItem = pickLibraryItem(pacerTextLang);
+        applyPacerTextItem(libItem);
+      }
+
+      function scheduleNextPacerLine() {
+        if (pacerState !== 'running') return;
+        pacerTimerId = setTimeout(() => {
+          pacerTimerId = null;
+          if (pacerState !== 'running') return;
+          pacerLineIdx++;
+          if (pacerLineIdx >= pacerLines.length) {
+            finishPacerReading();
+            return;
+          }
+          applyPacerHighlight(pacerLineIdx, true);
+          scheduleNextPacerLine();
+        }, Math.round(pacerSpeedSec * 1000));
+      }
+
+      function startPacerReading() {
+        if (!pacerCurrentItem || pacerState !== 'idle') return;
+        measurePacerLines();
+        if (pacerLines.length === 0) return;
+
+        clearPacerTimers();
+        pacerState = 'countdown';
+        pacerLineIdx = -1;
+        pacerScrollAreaEl.scrollTop = 0;
+        applyPacerHighlight(-1, false);
+        syncPacerActionButtons();
+
+        if (typeof gtag === 'function') {
+          gtag('event', 'pacer_game_start', {
+            text_lang: pacerTextLang,
+            volume: pacerVolume,
+            source: pacerCurrentItem.source,
+            speed_sec: pacerSpeedSec,
+            font: pacerFont,
+            font_size: pacerFontSize,
+            lang: currentLang
+          });
+        }
+
+        let step = 3;
+        const tickCountdown = () => {
+          if (pacerState !== 'countdown') return;
+          if (step > 0) {
+            pacerCountdownOverlayEl.textContent = String(step);
+            pacerCountdownOverlayEl.classList.remove('is-hidden');
+            playSound('correct');
+            step--;
+            pacerCountdownId = setTimeout(tickCountdown, 500);
+          } else {
+            pacerCountdownOverlayEl.classList.add('is-hidden');
+            pacerState = 'running';
+            pacerLineIdx = 0;
+            syncPacerActionButtons();
+            applyPacerHighlight(0, true);
+            scheduleNextPacerLine();
+          }
+        };
+        tickCountdown();
+      }
+
+      function togglePacerPause() {
+        if (pacerState === 'running') {
+          clearPacerTimers();
+          pacerState = 'paused';
+          syncPacerActionButtons();
+        } else if (pacerState === 'paused') {
+          pacerState = 'running';
+          syncPacerActionButtons();
+          scheduleNextPacerLine();
+        }
+      }
+
+      function finishPacerReading() {
+        clearPacerTimers();
+        applyPacerHighlight(-1, false);
+        playSound('finish');
+        if (pacerCurrentItem) {
+          markPacerSeen(pacerCurrentItem.lang, pacerCurrentItem.id);
+        }
+        pacerQuizItems = buildPacerQuizPool(pacerCurrentItem);
+        pacerLastResult = null;
+        pacerState = 'quiz';
+        renderPacerQuiz();
+        syncPacerActionButtons();
+      }
+
+      function updatePacerSelectedHint() {
+        const count = pacerQuizItems.filter((q) => q.selected).length;
+        pacerSelectedHintEl.textContent = t('pacerSelected')(count);
+      }
+
+      function renderPacerQuiz() {
+        pacerChipsGridEl.replaceChildren();
+        const frag = document.createDocumentFragment();
+        pacerQuizItems.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pacer-chip';
+          btn.dataset.qidx = String(idx);
+          btn.textContent = item.word;
+          if (item.selected) btn.classList.add('is-selected');
+          frag.appendChild(btn);
+        });
+        pacerChipsGridEl.appendChild(frag);
+        pacerQuizFooterEl.classList.remove('is-hidden');
+        pacerResultBoxEl.classList.add('is-hidden');
+        pacerReviewBoxEl.classList.add('is-hidden');
+        pacerReviewBoxEl.replaceChildren();
+        pacerReviewToggleBtn.textContent = t('pacerReviewShow');
+        updatePacerSelectedHint();
+      }
+
+      function renderPacerReviewDOM(displayText, hitSet, missSet) {
+        pacerReviewBoxEl.replaceChildren();
+        const paragraphs = (displayText || '').split(/\n+/).map((p) => p.trim()).filter(Boolean);
+        const frag = document.createDocumentFragment();
+
+        paragraphs.forEach((para) => {
+          const p = document.createElement('p');
+          let lastIdx = 0;
+          PACER_WORD_RE.lastIndex = 0;
+          let m;
+          while ((m = PACER_WORD_RE.exec(para)) !== null) {
+            if (m.index > lastIdx) {
+              p.appendChild(document.createTextNode(para.slice(lastIdx, m.index)));
+            }
+            const word = m[0];
+            const lower = word.toLowerCase();
+            if (hitSet.has(lower)) {
+              const mark = document.createElement('mark');
+              mark.className = 'pacer-mark-hit';
+              mark.textContent = word;
+              p.appendChild(mark);
+            } else if (missSet.has(lower)) {
+              const mark = document.createElement('mark');
+              mark.className = 'pacer-mark-miss';
+              mark.textContent = word;
+              p.appendChild(mark);
+            } else {
+              p.appendChild(document.createTextNode(word));
+            }
+            lastIdx = m.index + word.length;
+          }
+          if (lastIdx < para.length) {
+            p.appendChild(document.createTextNode(para.slice(lastIdx)));
+          }
+          frag.appendChild(p);
+        });
+
+        pacerReviewBoxEl.appendChild(frag);
+      }
+
+      function checkPacerComprehension() {
+        if (pacerState !== 'quiz') return;
+        pacerState = 'results';
+
+        let tp = 0;
+        let fp = 0;
+        let totalTrue = 0;
+        const hitSet = new Set();
+        const missSet = new Set();
+
+        const buttons = pacerChipsGridEl.querySelectorAll('.pacer-chip');
+        pacerQuizItems.forEach((item, idx) => {
+          const btn = buttons[idx];
+          if (btn) {
+            btn.disabled = true;
+            btn.classList.remove('is-selected');
+          }
+          if (item.isKeyword) {
+            totalTrue++;
+            if (item.selected) {
+              tp++;
+              hitSet.add(item.word.toLowerCase());
+              if (btn) btn.classList.add('is-tp');
+            } else {
+              missSet.add(item.word.toLowerCase());
+              if (btn) btn.classList.add('is-fn');
+            }
+          } else if (item.selected) {
+            fp++;
+            if (btn) btn.classList.add('is-fp');
+          }
+        });
+
+        const rawScore = totalTrue > 0 ? Math.max(0, tp - fp) / totalTrue : 0;
+        const score = Math.min(1, Math.max(0, rawScore));
+        const wpm = estimatePacerWpm();
+
+        const prevBest = getPacerBest();
+        let isRecord = false;
+        if (prevBest.score === null || score > prevBest.score) {
+          localStorage.setItem('pacer_best_score', score.toFixed(4));
+          isRecord = true;
+        }
+        if (score >= 0.75 && (prevBest.wpm === null || wpm > prevBest.wpm)) {
+          localStorage.setItem('pacer_best_wpm', String(wpm));
+          isRecord = true;
+        }
+        updatePacerBestDisplay();
+
+        savePacerEntry({
+          date: new Date().toISOString(),
+          title: pacerCurrentItem.title,
+          lang: pacerCurrentItem.lang,
+          volume: pacerVolume,
+          source: pacerCurrentItem.source,
+          speedSec: pacerSpeedSec,
+          wpm,
+          font: pacerFont,
+          fontSize: pacerFontSize,
+          score: Number(score.toFixed(2)),
+          tp,
+          fp,
+          total: totalTrue,
+          isRecord
+        });
+
+        if (typeof gtag === 'function') {
+          gtag('event', 'pacer_game_complete', {
+            text_lang: pacerCurrentItem.lang,
+            volume: pacerVolume,
+            source: pacerCurrentItem.source,
+            speed_sec: pacerSpeedSec,
+            wpm,
+            score: Number(score.toFixed(2)),
+            tp,
+            fp,
+            is_record: isRecord,
+            lang: currentLang
+          });
+        }
+
+        pacerLastResult = { score, tp, fp, total: totalTrue, wpm, isRecord, speedSec: pacerSpeedSec, hitSet, missSet };
+        renderPacerResultBox();
+      }
+
+      function renderPacerResultBox() {
+        if (!pacerLastResult) return;
+        const r = pacerLastResult;
+        pacerQuizFooterEl.classList.add('is-hidden');
+        pacerResultBoxEl.classList.remove('is-hidden');
+        pacerScoreBigEl.textContent = r.score.toFixed(2);
+
+        pacerResultPillsEl.replaceChildren();
+        const addPill = (text, extraClass) => {
+          const span = document.createElement('span');
+          span.className = 'tag-size' + (extraClass ? ' ' + extraClass : '');
+          span.textContent = text;
+          pacerResultPillsEl.appendChild(span);
+        };
+        addPill(t('pacerHitsChip')(r.tp, r.total), 'tag-acc');
+        addPill(t('pacerFalseChip')(r.fp), r.fp > 0 ? 'tag-accent' : '');
+        addPill(`${r.wpm} ${t('pacerWpmUnit')} · ${r.speedSec.toFixed(1)} ${t('secUnit')}`);
+        if (r.isRecord) {
+          addPill(t('pacerNewRecord'), 'tag-accent');
+        }
+
+        renderPacerReviewDOM(pacerCurrentItem.displayText, r.hitSet, r.missSet);
+      }
+
+      function applyPacerFontClasses() {
+        pacerTextColumnEl.classList.remove('font-sans', 'font-serif', 'font-mono', 'size-s', 'size-m', 'size-l');
+        pacerTextColumnEl.classList.add(`font-${pacerFont}`, `size-${pacerFontSize}`);
+        schedulePacerMeasure();
+      }
+
+      function renderPacerJournal() {
+        const list = getPacerJournal();
+        pacerJournalListEl.replaceChildren();
+
+        if (list.length === 0) {
+          journalEmptyState.textContent = t('emptyPacer');
+          journalEmptyState.style.whiteSpace = 'pre-line';
+          journalEmptyState.style.display = 'block';
+          return;
+        }
+
+        journalEmptyState.style.display = 'none';
+        const secUnit = t('secUnit');
+        const wpmUnit = t('pacerWpmUnit');
+        const frag = document.createDocumentFragment();
+
+        list.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'color-journal-row';
+
+          const top = document.createElement('div');
+          top.className = 'cj-top';
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'cj-date';
+          dateSpan.textContent = formatDate(item.date);
+
+          const tags = document.createElement('div');
+          tags.className = 'cj-tags';
+
+          const langTag = document.createElement('span');
+          langTag.className = 'tag-size';
+          langTag.textContent = LANG_LABELS[item.lang] || (item.lang || 'UA').toUpperCase();
+          tags.appendChild(langTag);
+
+          const volTag = document.createElement('span');
+          volTag.className = 'tag-size';
+          volTag.textContent = item.volume === 'full' ? '1' : '½';
+          tags.appendChild(volTag);
+
+          const fontTag = document.createElement('span');
+          fontTag.className = 'tag-size';
+          fontTag.textContent = `${(item.font || 'sans').charAt(0).toUpperCase() + (item.font || 'sans').slice(1)} ${(item.fontSize || 'm').toUpperCase()}`;
+          tags.appendChild(fontTag);
+
+          const scoreTag = document.createElement('span');
+          scoreTag.className = 'tag-size tag-acc';
+          scoreTag.textContent = `${Number(item.score || 0).toFixed(2)} (${item.tp}/${item.total})`;
+          tags.appendChild(scoreTag);
+
+          if (item.isRecord) {
+            const trophy = document.createElement('span');
+            trophy.textContent = '🏆';
+            trophy.setAttribute('aria-label', 'Record');
+            tags.appendChild(trophy);
+          }
+
+          top.appendChild(dateSpan);
+          top.appendChild(tags);
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'pacer-journal-title';
+          titleEl.textContent = item.title || '';
+
+          const bottom = document.createElement('div');
+          bottom.className = 'cj-bottom';
+          const speedSpan = document.createElement('span');
+          speedSpan.className = 'cj-metric';
+          const speedStrong = document.createElement('strong');
+          speedStrong.textContent = `${Number(item.speedSec || 1).toFixed(1)} ${secUnit} · ${item.wpm || 0} ${wpmUnit}`;
+          speedSpan.appendChild(speedStrong);
+          bottom.appendChild(speedSpan);
+
+          row.appendChild(top);
+          row.appendChild(titleEl);
+          row.appendChild(bottom);
+          frag.appendChild(row);
+        });
+
+        pacerJournalListEl.appendChild(frag);
+      }
+
+      // ================= THREE-TAB JOURNAL RENDERER =================
       function setJournalTab(tab) {
-        activeJournalTab = tab === 'color' ? 'color' : 'schulte';
+        activeJournalTab = tab === 'color' ? 'color' : (tab === 'pacer' ? 'pacer' : 'schulte');
         journalTabSchulteBtn.classList.toggle('active', activeJournalTab === 'schulte');
         journalTabSchulteBtn.setAttribute('aria-selected', String(activeJournalTab === 'schulte'));
         journalTabColorBtn.classList.toggle('active', activeJournalTab === 'color');
         journalTabColorBtn.setAttribute('aria-selected', String(activeJournalTab === 'color'));
+        journalTabPacerBtn.classList.toggle('active', activeJournalTab === 'pacer');
+        journalTabPacerBtn.setAttribute('aria-selected', String(activeJournalTab === 'pacer'));
         renderJournal();
       }
 
       function renderJournal() {
+        schulteJournalTableEl.classList.toggle('is-hidden', activeJournalTab !== 'schulte');
+        colorJournalListEl.classList.toggle('is-hidden', activeJournalTab !== 'color');
+        pacerJournalListEl.classList.toggle('is-hidden', activeJournalTab !== 'pacer');
         if (activeJournalTab === 'schulte') {
-          schulteJournalTableEl.classList.remove('is-hidden');
-          colorJournalListEl.classList.add('is-hidden');
           renderSchulteJournal();
-        } else {
-          schulteJournalTableEl.classList.add('is-hidden');
-          colorJournalListEl.classList.remove('is-hidden');
+        } else if (activeJournalTab === 'color') {
           renderColorJournal();
+        } else {
+          renderPacerJournal();
         }
       }
 
@@ -3158,8 +4849,10 @@
       function updateBottomHint() {
         if (activeTab === 'schulte') {
           bottomHintTextEl.textContent = t('schulteHint')(maxNumber);
-        } else {
+        } else if (activeTab === 'color') {
           bottomHintTextEl.textContent = t('colorHint');
+        } else {
+          bottomHintTextEl.textContent = t('pacerHint');
         }
       }
 
@@ -3174,9 +4867,13 @@
         document.documentElement.setAttribute('lang', currentLang);
         document.title = t('pageTitle');
 
-        // Global nav
-        tabSchulteBtn.textContent = t('tabSchulte');
-        tabColorBtn.textContent = t('tabColor');
+        // Global nav (full + compact mobile labels)
+        tabSchulteFullEl.textContent = t('tabSchulte');
+        tabSchulteShortEl.textContent = t('tabSchulteShort');
+        tabColorFullEl.textContent = t('tabColor');
+        tabColorShortEl.textContent = t('tabColorShort');
+        tabPacerFullEl.textContent = t('tabPacer');
+        tabPacerShortEl.textContent = t('tabPacerShort');
         langBtn.textContent = LANG_LABELS[currentLang];
         langBtn.title = t('langTitle');
         langBtn.setAttribute('aria-label', t('langTitle'));
@@ -3219,12 +4916,33 @@
         closeJournalBtn.setAttribute('aria-label', t('closeLabel'));
         journalTabSchulteBtn.textContent = t('tabSchulte');
         journalTabColorBtn.textContent = t('tabColor');
+        journalTabPacerBtn.textContent = t('tabPacer');
         jColDateEl.textContent = t('jColDate');
         jColTypeEl.textContent = t('jColType');
         jColTimeEl.textContent = t('jColTime');
         jColAvgEl.textContent = t('jColAvg');
         clearJournalBtn.textContent = t('clearBtn');
         doneJournalBtn.textContent = t('doneBtn');
+
+        // Pacer UI
+        pacerVolHalfBtn.textContent = t('pacerVolHalf');
+        pacerVolFullBtn.textContent = t('pacerVolFull');
+        pacerSrcLibBtn.textContent = t('pacerSrcLib');
+        pacerSrcWikiBtn.textContent = t('pacerSrcWiki');
+        pacerBestLabelEl.textContent = t('bestLabel');
+        pacerNewTextBtn.title = t('pacerNewTextTitle');
+        pacerNewTextBtn.setAttribute('aria-label', t('pacerNewTextTitle'));
+        pacerStartBtn.textContent = t('startBtn');
+        pacerPauseBtn.textContent = pacerState === 'paused' ? t('pacerResumeBtn') : t('pacerPauseBtn');
+        pacerStopBtn.textContent = t('pacerStopBtn');
+        pacerQuizTitleEl.textContent = t('pacerQuizTitle');
+        pacerQuizSubtitleEl.textContent = t('pacerQuizSubtitle');
+        pacerCheckBtn.textContent = t('pacerCheckBtn');
+        pacerNextTextBtn.textContent = t('pacerNextText');
+        pacerOpenJournalBtn.textContent = t('pacerJournalBtn');
+        pacerReviewToggleBtn.textContent = pacerReviewBoxEl.classList.contains('is-hidden')
+          ? t('pacerReviewShow')
+          : t('pacerReviewHide');
 
         pwaTitleEl.textContent = t('pwaTitle');
         pwaStep1El.textContent = t('pwaStep1');
@@ -3234,7 +4952,14 @@
 
         updateBestDisplay();
         updateColorBestDisplay();
+        updatePacerBestDisplay();
         updateSpeedDisplay();
+        updatePacerSpeedDisplay();
+        updatePacerLineCounter();
+        updatePacerSelectedHint();
+        if (pacerState === 'results' && pacerLastResult) {
+          renderPacerResultBox();
+        }
         updateBottomHint();
 
         // Update active stimulus word & swatch aria-labels immediately if running
@@ -3252,7 +4977,7 @@
       }
 
       function switchTab(tab) {
-        const nextTab = tab === 'color' ? 'color' : 'schulte';
+        const nextTab = tab === 'color' ? 'color' : (tab === 'pacer' ? 'pacer' : 'schulte');
         if (nextTab === activeTab) return;
 
         // Cleanly stop/reset active timers so zero background timers leak
@@ -3262,22 +4987,45 @@
         if (activeTab === 'color' && colorActive) {
           resetColorRound();
         }
+        if (activeTab === 'pacer') {
+          if (pacerFetchController) {
+            pacerFetchController.abort();
+            pacerFetchController = null;
+          }
+          if (pacerState === 'countdown' || pacerState === 'running' || pacerState === 'paused') {
+            stopPacerToIdle();
+          }
+        }
 
         activeTab = nextTab;
         const isSchulte = activeTab === 'schulte';
+        const isColor = activeTab === 'color';
+        const isPacer = activeTab === 'pacer';
 
         tabSchulteBtn.classList.toggle('active', isSchulte);
         tabSchulteBtn.setAttribute('aria-selected', String(isSchulte));
-        tabColorBtn.classList.toggle('active', !isSchulte);
-        tabColorBtn.setAttribute('aria-selected', String(!isSchulte));
+        tabColorBtn.classList.toggle('active', isColor);
+        tabColorBtn.setAttribute('aria-selected', String(isColor));
+        tabPacerBtn.classList.toggle('active', isPacer);
+        tabPacerBtn.setAttribute('aria-selected', String(isPacer));
 
         schulteHeaderEl.classList.toggle('is-hidden', !isSchulte);
         schulteMainEl.classList.toggle('is-hidden', !isSchulte);
-        colorHeaderEl.classList.toggle('is-hidden', isSchulte);
-        colorMainEl.classList.toggle('is-hidden', isSchulte);
+        colorHeaderEl.classList.toggle('is-hidden', !isColor);
+        colorMainEl.classList.toggle('is-hidden', !isColor);
+        pacerHeaderEl.classList.toggle('is-hidden', !isPacer);
+        pacerMainEl.classList.toggle('is-hidden', !isPacer);
 
         updateBottomHint();
-        if (!isSchulte) updateColorBestDisplay();
+        if (isColor) updateColorBestDisplay();
+        if (isPacer) {
+          updatePacerBestDisplay();
+          if (!pacerCurrentItem) {
+            loadNextPacerText();
+          } else {
+            schedulePacerMeasure();
+          }
+        }
       }
 
       function applyTheme(isDark) {
@@ -3465,14 +5213,151 @@
       });
 
       clearJournalBtn.addEventListener('click', () => {
-        const msg = activeJournalTab === 'schulte' ? t('confirmClearSchulte') : t('confirmClearColor');
+        const msg = activeJournalTab === 'schulte'
+          ? t('confirmClearSchulte')
+          : (activeJournalTab === 'color' ? t('confirmClearColor') : t('confirmClearPacer'));
         if (confirm(msg)) {
           if (activeJournalTab === 'schulte') {
             localStorage.removeItem('shulte_journal_v1');
-          } else {
+          } else if (activeJournalTab === 'color') {
             localStorage.removeItem('color_journal_v1');
+          } else {
+            localStorage.removeItem('pacer_journal_v1');
           }
           renderJournal();
+        }
+      });
+
+      // Running Line (Pacer) listeners
+      pacerLangSelectorEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        const nextLang = btn.dataset.plang;
+        if (!nextLang || nextLang === pacerTextLang) return;
+        pacerTextLang = nextLang;
+        localStorage.setItem('pacer_text_lang', pacerTextLang);
+        pacerLangSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.plang === pacerTextLang);
+        });
+        loadNextPacerText();
+      });
+
+      pacerVolumeSelectorEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        const nextVol = btn.dataset.vol;
+        if (!nextVol || nextVol === pacerVolume) return;
+        pacerVolume = nextVol;
+        pacerVolumeSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.vol === pacerVolume);
+        });
+        stopPacerToIdle();
+        if (pacerCurrentItem) {
+          applyPacerTextItem(pacerCurrentItem);
+        }
+      });
+
+      pacerSourceSelectorEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        const nextSrc = btn.dataset.src;
+        if (!nextSrc || nextSrc === pacerSource) return;
+        pacerSource = nextSrc;
+        pacerSourceSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.src === pacerSource);
+        });
+        loadNextPacerText();
+      });
+
+      pacerSpeedSliderEl.addEventListener('input', () => {
+        pacerSpeedSec = Math.min(3.0, Math.max(0.3, parseFloat(pacerSpeedSliderEl.value) || 1.0));
+        updatePacerSpeedDisplay();
+      });
+
+      pacerFontSelectorEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        const nextFont = btn.dataset.pfont;
+        if (!nextFont || nextFont === pacerFont) return;
+        pacerFont = nextFont;
+        localStorage.setItem('pacer_font', pacerFont);
+        pacerFontSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.pfont === pacerFont);
+        });
+        applyPacerFontClasses();
+      });
+
+      pacerFontSizeSelectorEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        const nextSize = btn.dataset.psize;
+        if (!nextSize || nextSize === pacerFontSize) return;
+        pacerFontSize = nextSize;
+        localStorage.setItem('pacer_font_size', pacerFontSize);
+        pacerFontSizeSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.psize === pacerFontSize);
+        });
+        applyPacerFontClasses();
+      });
+
+      pacerNewTextBtn.addEventListener('click', () => {
+        loadNextPacerText();
+      });
+
+      pacerStartBtn.addEventListener('click', () => {
+        initAudio();
+        startPacerReading();
+      });
+
+      pacerPauseBtn.addEventListener('click', () => {
+        togglePacerPause();
+      });
+
+      pacerStopBtn.addEventListener('click', () => {
+        stopPacerToIdle();
+      });
+
+      pacerChipsGridEl.addEventListener('click', (e) => {
+        if (pacerState !== 'quiz') return;
+        const btn = e.target.closest('.pacer-chip');
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.qidx, 10);
+        if (!Number.isFinite(idx) || !pacerQuizItems[idx]) return;
+        pacerQuizItems[idx].selected = !pacerQuizItems[idx].selected;
+        btn.classList.toggle('is-selected', pacerQuizItems[idx].selected);
+        updatePacerSelectedHint();
+      });
+
+      pacerCheckBtn.addEventListener('click', () => {
+        checkPacerComprehension();
+      });
+
+      pacerReviewToggleBtn.addEventListener('click', () => {
+        const hidden = pacerReviewBoxEl.classList.toggle('is-hidden');
+        pacerReviewToggleBtn.textContent = hidden ? t('pacerReviewShow') : t('pacerReviewHide');
+      });
+
+      pacerNextTextBtn.addEventListener('click', () => {
+        loadNextPacerText();
+      });
+
+      pacerOpenJournalBtn.addEventListener('click', () => {
+        setJournalTab('pacer');
+        journalOverlay.classList.add('visible');
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const pacerResizeObserver = new ResizeObserver(() => {
+          if (activeTab === 'pacer' && (pacerState === 'idle' || pacerState === 'running' || pacerState === 'paused')) {
+            schedulePacerMeasure();
+          }
+        });
+        pacerResizeObserver.observe(pacerTextDimEl);
+      }
+
+      window.addEventListener('resize', () => {
+        if (activeTab === 'pacer' && (pacerState === 'idle' || pacerState === 'running' || pacerState === 'paused')) {
+          schedulePacerMeasure();
         }
       });
 
@@ -3482,7 +5367,7 @@
 
       // Keyboard Controls
       window.addEventListener('keydown', (e) => {
-        const isSliderFocused = document.activeElement === speedSliderEl;
+        const isSliderFocused = document.activeElement === speedSliderEl || document.activeElement === pacerSpeedSliderEl;
         if (e.code === 'Space' || e.code === 'Enter') {
           if (finishOverlay.classList.contains('visible')) {
             if (Date.now() < finishActionLockUntil) return;
@@ -3496,6 +5381,10 @@
             } else if (activeTab === 'schulte' && e.code === 'Space') {
               e.preventDefault();
               restartGame(true);
+            } else if (activeTab === 'pacer' && pacerState === 'idle' && !isSliderFocused) {
+              e.preventDefault();
+              initAudio();
+              startPacerReading();
             }
           }
         } else if (e.code === 'Escape') {
@@ -3504,6 +5393,8 @@
           if (finishOverlay.classList.contains('visible')) {
             finishOverlay.classList.remove('visible');
             if (finishModalMode === 'schulte') buildBoard(currentSize);
+          } else if (activeTab === 'pacer' && (pacerState === 'countdown' || pacerState === 'running' || pacerState === 'paused')) {
+            stopPacerToIdle();
           }
         }
       });
@@ -3524,8 +5415,34 @@
       const savedLang = localStorage.getItem('shulte_lang');
       applyLanguage(LANG_ORDER.includes(savedLang) ? savedLang : 'uk');
 
+      // Restore Pacer preferences
+      const savedPacerLang = localStorage.getItem('pacer_text_lang');
+      pacerTextLang = LANG_ORDER.includes(savedPacerLang) ? savedPacerLang : currentLang;
+      pacerLangSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.plang === pacerTextLang);
+      });
+
+      const savedPacerFont = localStorage.getItem('pacer_font');
+      if (['sans', 'serif', 'mono'].includes(savedPacerFont)) {
+        pacerFont = savedPacerFont;
+      }
+      pacerFontSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.pfont === pacerFont);
+      });
+
+      const savedPacerFontSize = localStorage.getItem('pacer_font_size');
+      if (['s', 'm', 'l'].includes(savedPacerFontSize)) {
+        pacerFontSize = savedPacerFontSize;
+      }
+      pacerFontSizeSelectorEl.querySelectorAll('.seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.psize === pacerFontSize);
+      });
+      applyPacerFontClasses();
+
       buildBoard(5);
       resetColorRound();
+      updatePacerBestDisplay();
+      loadNextPacerText();
 
     })();
   </script>
